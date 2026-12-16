@@ -1,12 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { MongoClient } from "mongodb";
+import { env } from "../config/env.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.resolve(__dirname, "../data/db.json");
 
 // Initial data = exactly what the original site started with.
-const SEED = {
+export const SEED = {
   bookings: [],
   blocked: [],
   prices: {},
@@ -17,27 +19,53 @@ const SEED = {
   ],
 };
 
-function load() {
-  try {
-    return { ...SEED, ...JSON.parse(fs.readFileSync(FILE, "utf8")) };
-  } catch {
-    return structuredClone(SEED);
-  }
+/* ---------- JSON file driver (used when MONGODB_URI is not set) ---------- */
+function fileDriver() {
+  const load = () => {
+    try {
+      return { ...structuredClone(SEED), ...JSON.parse(fs.readFileSync(FILE, "utf8")) };
+    } catch {
+      return structuredClone(SEED);
+    }
+  };
+  return {
+    name: "json-file",
+    get: async (key) => load()[key],
+    set: async (key, value) => {
+      const all = load();
+      all[key] = value;
+      fs.mkdirSync(path.dirname(FILE), { recursive: true });
+      const tmp = FILE + ".tmp";
+      fs.writeFileSync(tmp, JSON.stringify(all, null, 2));
+      fs.renameSync(tmp, FILE);
+      return value;
+    },
+  };
 }
 
-function save(db) {
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  const tmp = FILE + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
-  fs.renameSync(tmp, FILE);
+/* ---------- MongoDB driver: one document per key in the "store" collection ---------- */
+function mongoDriver(uri) {
+  let colPromise;
+  const col = () =>
+    (colPromise ??= (async () => {
+      const client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 });
+      await client.connect();
+      const c = client.db(env.mongoDbName).collection("store");
+      // seed missing keys once
+      for (const [k, v] of Object.entries(SEED)) {
+        await c.updateOne({ _id: k }, { $setOnInsert: { value: v } }, { upsert: true });
+      }
+      console.log("MongoDB connected");
+      return c;
+    })());
+  return {
+    name: "mongodb",
+    get: async (key) => (await (await col()).findOne({ _id: key }))?.value ?? structuredClone(SEED[key]),
+    set: async (key, value) => {
+      await (await col()).updateOne({ _id: key }, { $set: { value } }, { upsert: true });
+      return value;
+    },
+  };
 }
 
-export const db = {
-  get: (key) => load()[key],
-  set: (key, value) => {
-    const all = load();
-    all[key] = value;
-    save(all);
-    return value;
-  },
-};
+export const db = env.mongoUri ? mongoDriver(env.mongoUri) : fileDriver();

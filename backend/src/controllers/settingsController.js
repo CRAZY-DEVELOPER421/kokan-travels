@@ -5,10 +5,10 @@ const fail = (status, message) => Object.assign(new Error(message), { status });
 // Admin: blocked dates, prices and hosts are simple "get / replace" resources,
 // mirroring the original saveBlocked / savePrices / saveHosts helpers.
 const resource = (key, isValid, msg) => ({
-  get: (_req, res) => res.json(db.get(key)),
-  put: (req, res) => {
+  get: async (_req, res) => res.json(await db.get(key)),
+  put: async (req, res) => {
     if (!isValid(req.body)) throw fail(400, msg);
-    res.json(db.set(key, req.body));
+    res.json(await db.set(key, req.body));
   },
 });
 

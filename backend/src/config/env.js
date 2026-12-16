@@ -12,6 +12,8 @@ export const env = {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
+  mongoUri: process.env.MONGODB_URI || "",
+  mongoDbName: process.env.MONGODB_DB || "kokanghar",
   adminPassword: process.env.ADMIN_PASSWORD || "kokan2026",
   tokenSecret: process.env.TOKEN_SECRET || "change-me-kokanghar-secret",
 };

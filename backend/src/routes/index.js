@@ -6,22 +6,23 @@ import { createBooking, listBookings, replaceBookings } from "../controllers/boo
 import { blocked, hosts, prices } from "../controllers/settingsController.js";
 
 const r = Router();
+const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 r.get("/health", (_req, res) => res.json({ ok: true }));
 
 // public (website)
-r.get("/availability", getAvailability);
-r.post("/bookings", createBooking);
+r.get("/availability", wrap(getAvailability));
+r.post("/bookings", wrap(createBooking));
 
 // admin panel
 r.post("/admin/login", login);
-r.get("/admin/bookings", requireAdmin, listBookings);
-r.put("/admin/bookings", requireAdmin, replaceBookings);
-r.get("/admin/blocked", requireAdmin, blocked.get);
-r.put("/admin/blocked", requireAdmin, blocked.put);
-r.get("/admin/prices", requireAdmin, prices.get);
-r.put("/admin/prices", requireAdmin, prices.put);
-r.get("/admin/hosts", requireAdmin, hosts.get);
-r.put("/admin/hosts", requireAdmin, hosts.put);
+r.get("/admin/bookings", requireAdmin, wrap(listBookings));
+r.put("/admin/bookings", requireAdmin, wrap(replaceBookings));
+r.get("/admin/blocked", requireAdmin, wrap(blocked.get));
+r.put("/admin/blocked", requireAdmin, wrap(blocked.put));
+r.get("/admin/prices", requireAdmin, wrap(prices.get));
+r.put("/admin/prices", requireAdmin, wrap(prices.put));
+r.get("/admin/hosts", requireAdmin, wrap(hosts.get));
+r.put("/admin/hosts", requireAdmin, wrap(hosts.put));
 
 export default r;

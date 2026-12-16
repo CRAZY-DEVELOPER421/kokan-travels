@@ -29,7 +29,7 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark light={light} />
       <span className={`font-serif text-[1.65rem] leading-none tracking-tight font-semibold ${light ? "text-cream" : "text-soil"}`}>
-        Kokan<span className="text-laterite italic">Ghar</span>
+        Kokan<span className={`italic ${light ? "text-[#f0a07f]" : "text-laterite"}`}>Ghar</span>
       </span>
     </span>
   );

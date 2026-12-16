@@ -14,14 +14,14 @@ const FACTS = [
 export default function Hero() {
   const { openBooking } = useStore();
   return (
-    <section id="top" className="relative isolate min-h-[100svh] flex flex-col bg-soil-deep text-cream">
+    <section id="top" className="relative isolate min-h-[min(100svh,860px)] flex flex-col bg-soil-deep text-cream">
       <img
         src={IMG.hero}
         alt="Traditional Konkan tiled-roof house in the morning with tulsi vrindavan and chai"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-soil-deep/90 via-soil-deep/35 to-black/40" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-soil-deep/90 via-soil-deep/50 to-black/55" />
 
       <div className="flex-1 mx-auto w-full max-w-[1200px] px-6 lg:px-10 flex flex-col justify-center pt-28 pb-12">
         <p className="text-[0.8rem] uppercase tracking-[0.25em] text-gold font-semibold">KokanGhar · Sindhudurg, Konkan</p>

@@ -1,57 +1,40 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { IMG } from "@/data/data";
-import { Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
+import { Eyebrow, Reveal } from "@/components/ui/ui";
 
 const ROWS = [
-  { no: "हॉटेलमध्ये राहण्यासाठी नाही.", yes: "गावात राहण्यासाठी या.", img: IMG.tiledHouse, cap: "आपलं घर", rot: -3, pos: "center" },
-  { no: "फक्त समुद्र पाहण्यासाठी नाही.", yes: "समुद्राशी जोडलेली माणसं भेटण्यासाठी या.", img: IMG.fisherman, cap: "काका, तीन पिढ्यांचे मच्छीमार", rot: 2.5, pos: "center 30%" },
-  { no: "फक्त जेवायला नाही.", yes: "चुलीवरचं जेवण बनताना पाहण्यासाठी या.", img: IMG.chulha, cap: "चुलीवरची भाकरी", rot: -2, pos: "center" },
-  { no: "फक्त फोटो काढायला नाही.", yes: "मातीला हात लावण्यासाठी या.", img: IMG.paddyWoman, cap: "पहिली लावणी", rot: 3, pos: "center" },
+  { no: "हॉटेलमध्ये राहण्यासाठी नाही.", yes: "गावात राहण्यासाठी या.", img: IMG.tiledHouse, cap: "आपलं घर", text: "A century-old tiled-roof house with a courtyard, a swing on the veranda and a host family that treats you as their own guest." },
+  { no: "फक्त समुद्र पाहण्यासाठी नाही.", yes: "समुद्राशी जोडलेली माणसं भेटण्यासाठी या.", img: IMG.fisherman, cap: "काका, तीन पिढ्यांचे मच्छीमार", text: "Go out with a fishing family, watch the net being mended and understand why the sea decides the day here." },
+  { no: "फक्त जेवायला नाही.", yes: "चुलीवरचं जेवण बनताना पाहण्यासाठी या.", img: IMG.chulha, cap: "चुलीवरची भाकरी", text: "Sit in the kitchen while bhakri is made on the chulha, then eat it hot with fresh solkadhi and fish curry." },
+  { no: "फक्त फोटो काढायला नाही.", yes: "मातीला हात लावण्यासाठी या.", img: IMG.paddyWoman, cap: "पहिली लावणी", text: "Plant paddy, feed the cattle, pick the season’s fruit. Farm work here is a shared morning, not a performance." },
 ];
 
 export default function WhatIs() {
   return (
-    <section id="explore" className="relative paper py-20 md:py-28 overflow-hidden">
-      <div className="mx-auto max-w-[1300px] px-6 lg:px-10">
-        <div className="max-w-3xl">
+    <section id="explore" className="bg-cream py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+        <div className="max-w-2xl">
           <Reveal><Eyebrow>About us · आमच्याबद्दल</Eyebrow></Reveal>
-          <LineReveal lines={["KokanGhar म्हणजे काय?"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.25]" />
-          <Reveal delay={0.2}>
-            <p className="mt-5 font-hand text-xl text-soil/70">ही सहल नाही. हे घरी येणं आहे.</p>
-          </Reveal>
+          <Reveal delay={0.05}><h2 className="font-mr mt-4 text-[clamp(1.8rem,3.8vw,2.8rem)] leading-[1.3]">KokanGhar म्हणजे काय?</h2></Reveal>
+          <Reveal delay={0.1}><p className="mt-3 text-soil/70 text-lg">ही सहल नाही. हे घरी येणं आहे. चार गोष्टी ज्या आमचा अनुभव वेगळा करतात.</p></Reveal>
         </div>
 
-        <div className="mt-14 md:mt-20 space-y-16 md:space-y-24">
+        <div className="mt-10 grid sm:grid-cols-2 gap-5 lg:gap-6">
           {ROWS.map((r, i) => (
-            <div key={i} className={`grid md:grid-cols-12 gap-8 md:gap-14 items-center`}>
-              <div className={`md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
-                <Reveal>
-                  <p className="font-mr text-[clamp(1.1rem,2.2vw,1.6rem)] text-soil/45 line-through decoration-laterite/50 decoration-1">{r.no}</p>
-                </Reveal>
-                <LineReveal
-                  as="p"
-                  delay={0.15}
-                  lines={[r.yes]}
-                  className="font-mr mt-2 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.4] text-laterite"
-                />
-              </div>
-              <div className={`md:col-span-5 ${i % 2 ? "md:order-1" : ""} flex ${i % 2 ? "md:justify-start" : "md:justify-end"}`}>
-                <motion.figure
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-10% 0px" }}
-                  transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full max-w-[420px]"
-                >
-                  <div className="aspect-[4/3] overflow-hidden rounded-md">
-                    <img src={r.img} alt={r.cap} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: r.pos }} />
-                  </div>
-                  <figcaption className="mt-2 text-sm text-soil/70">{r.cap}</figcaption>
-                </motion.figure>
-              </div>
-            </div>
+            <Reveal key={r.cap} delay={(i % 2) * 0.08}>
+              <article className="h-full flex flex-col overflow-hidden rounded-md bg-white border border-soil/10">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img src={r.img} alt={r.cap} loading="lazy" className="h-full w-full object-cover" />
+                </div>
+                <div className="p-6 flex-1 flex flex-col">
+                  <p className="font-mr text-soil/45 line-through decoration-laterite/50 text-[0.95rem]">{r.no}</p>
+                  <h3 className="font-mr mt-1 text-[1.45rem] leading-[1.4] text-laterite">{r.yes}</h3>
+                  <p className="mt-3 text-soil/75 leading-relaxed">{r.text}</p>
+                  <p className="mt-auto pt-4 text-xs uppercase tracking-[0.18em] text-soil/50">{r.cap}</p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

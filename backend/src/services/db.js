@@ -6,13 +6,14 @@ import { env } from "../config/env.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.resolve(__dirname, "../data/db.json");
+const GALLERY_SEED = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../data/gallerySeed.json"), "utf8"));
 
 // Initial data = exactly what the original site started with.
 export const SEED = {
   bookings: [],
   blocked: [],
   prices: {},
-  gallery: [],
+  gallery: GALLERY_SEED,
   reviews: [],
   messages: [],
   activity: [],

@@ -10,9 +10,9 @@ export default function Packages() {
   const { openBooking } = useStore();
 
   return (
-    <section id="packages" className="relative bg-soil-deep text-cream py-24 md:py-32">
+    <section id="packages" className="relative bg-soil-deep text-cream py-16 md:py-24">
       <div className="mx-auto max-w-[1500px] px-5 lg:px-10">
-        <div className="max-w-3xl mb-12 md:mb-16">
+        <div className="max-w-3xl mb-8 md:mb-10">
           <Reveal><Eyebrow light>Packages · पद्धती</Eyebrow></Reveal>
           <LineReveal lines={["“तुमचा कोकण.", "तुमची पद्धत.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
           <Reveal delay={0.2}>

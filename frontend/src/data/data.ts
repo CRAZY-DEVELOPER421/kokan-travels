@@ -5,8 +5,13 @@ const px = (id: number, w = 1100) =>
 export const WA_NUMBER = "919999999999"; // replace with the real KokanGhar WhatsApp number
 export const EMERGENCY = "+91 99999 99999";
 
-export const waLink = (text: string) =>
-  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+let waNumber = WA_NUMBER;
+/** Called when the admin-managed WhatsApp number loads from the backend. */
+export const setWaNumber = (n?: string) => {
+  const digits = (n ?? "").replace(/\D/g, "");
+  if (digits.length >= 10) waNumber = digits.length === 10 ? "91" + digits : digits;
+};
+export const waLink = (text: string) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
 
 export const IMG = {
   hero: L("hero-house.jpg"),
@@ -45,6 +50,7 @@ export const NAV = [
   { label: "Stay & Food", href: "/stay-food" },
   { label: "Gallery", href: "/gallery" },
   { label: "Plan Trip", href: "/plan" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* ---------- Experiences ---------- */

@@ -48,3 +48,8 @@ export async function createInquiry(req, res) {
 export async function publicReviews(_req, res) {
   res.json((await db.get("reviews")).filter((r) => r.approved));
 }
+
+// Public: gallery photos marked visible.
+export async function publicGallery(_req, res) {
+  res.json((await db.get("gallery")).filter((g) => g.visible !== false));
+}

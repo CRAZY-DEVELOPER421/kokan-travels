@@ -28,7 +28,7 @@ export type Booking = {
 };
 
 export type Host = { id: string; name: string; place: string; rooms: number; phone: string; active: boolean };
-export type GalleryItem = { id: string; url: string; caption: string; category: string; visible: boolean };
+export type GalleryItem = { id: string; url: string; caption: string; category: string; visible: boolean; ratio?: string };
 export type Review = { id: string; name: string; place: string; rating: number; text: string; approved: boolean; at: string };
 export type Message = { id: string; at: string; name: string; phone: string; message: string; status: "New" | "Replied" | "Closed" };
 export type Activity = { id: string; at: string; action: string; detail: string };

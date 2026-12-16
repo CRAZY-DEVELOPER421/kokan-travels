@@ -2,14 +2,19 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { GALLERY, GALLERY_FILTERS } from "@/data/data";
+import { GALLERY_FILTERS } from "@/data/data";
 import { useStore } from "@/context/store";
 import { Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
 
+const RATIOS = ["aspect-[4/3]", "aspect-[4/5]", "aspect-[3/2]", "aspect-[4/5]", "aspect-[3/2]", "aspect-[4/3]"];
+
 export default function Gallery() {
-  const { galleryFilter: f, setGalleryFilter } = useStore();
+  const { galleryFilter: f, setGalleryFilter, gallery } = useStore();
   const [lb, setLb] = useState<number | null>(null);
-  const items = useMemo(() => GALLERY.filter((g) => f === "All" || g.cat === f), [f]);
+  const items = useMemo(
+    () => (gallery ?? []).filter((g) => f === "All" || g.category === f).map((g, i) => ({ src: g.url, cap: g.caption, ratio: g.ratio ?? RATIOS[i % RATIOS.length] })),
+    [gallery, f]
+  );
 
   useEffect(() => {
     if (lb === null) return;
@@ -43,7 +48,8 @@ export default function Gallery() {
         </div>
 
         <motion.div key={f} initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.06 } } }} className="mt-10 columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4">
-          {items.length === 0 && <p className="text-soil/60">Coming soon…</p>}
+          {gallery === null && <p className="text-soil/60">Loading photos…</p>}
+          {gallery !== null && items.length === 0 && <p className="text-soil/60">No photos in this category yet.</p>}
           {items.map((g, i) => (
             <motion.figure
               key={g.src + i}
@@ -60,7 +66,6 @@ export default function Gallery() {
             </motion.figure>
           ))}
         </motion.div>
-        <p className="mt-6 text-xs text-soil/45">Gallery is managed from the admin panel — replace with your own guest & host photography.</p>
       </div>
 
       <AnimatePresence>

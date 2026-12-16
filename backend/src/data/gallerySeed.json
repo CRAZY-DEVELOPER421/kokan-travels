@@ -1,0 +1,178 @@
+[
+  {
+    "id": "g01",
+    "url": "/images/hero-house.jpg",
+    "caption": "सकाळचं अंगण",
+    "category": "Home",
+    "ratio": "aspect-[4/3]",
+    "visible": true
+  },
+  {
+    "id": "g02",
+    "url": "/images/aaji.jpg",
+    "caption": "आजी",
+    "category": "People",
+    "ratio": "aspect-[4/5]",
+    "visible": true
+  },
+  {
+    "id": "g03",
+    "url": "/images/solkadhi.jpg",
+    "caption": "सोलकढी आणि कोकण थाळी",
+    "category": "Food",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g04",
+    "url": "https://images.pexels.com/photos/32928919/pexels-photo-32928919.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "पावसातली लावणी",
+    "category": "Farm",
+    "ratio": "aspect-[4/5]",
+    "visible": true
+  },
+  {
+    "id": "g05",
+    "url": "/images/sea-hodi.jpg",
+    "caption": "सोनेरी संध्याकाळ",
+    "category": "Sea",
+    "ratio": "aspect-[4/3]",
+    "visible": true
+  },
+  {
+    "id": "g06",
+    "url": "/images/temple.jpg",
+    "caption": "दीपमाळेचा उजेड",
+    "category": "Culture",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g07",
+    "url": "/images/stay-veranda.jpg",
+    "caption": "ओटी आणि झोपाळा",
+    "category": "Home",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g08",
+    "url": "/images/fisherman.jpg",
+    "caption": "जाळं विणणारे काका",
+    "category": "People",
+    "ratio": "aspect-[4/5]",
+    "visible": true
+  },
+  {
+    "id": "g09",
+    "url": "/images/chulha-kitchen.jpg",
+    "caption": "चुलीवरची भाकरी",
+    "category": "Food",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g10",
+    "url": "https://images.pexels.com/photos/11583062/pexels-photo-11583062.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "बैलजोडी",
+    "category": "Farm",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g11",
+    "url": "/images/courtyard-night.jpg",
+    "caption": "शेकोटीभोवती",
+    "category": "Guests",
+    "ratio": "aspect-[4/3]",
+    "visible": true
+  },
+  {
+    "id": "g12",
+    "url": "https://images.pexels.com/photos/39574635/pexels-photo-39574635.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "होडी किनाऱ्याला",
+    "category": "Sea",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g13",
+    "url": "https://images.pexels.com/photos/36222318/pexels-photo-36222318.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "माडांची बाग",
+    "category": "Farm",
+    "ratio": "aspect-[4/5]",
+    "visible": true
+  },
+  {
+    "id": "g14",
+    "url": "https://images.pexels.com/photos/8380203/pexels-photo-8380203.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "माई",
+    "category": "People",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g15",
+    "url": "https://images.pexels.com/photos/28939331/pexels-photo-28939331.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "हापूसचा हंगाम",
+    "category": "Food",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g16",
+    "url": "https://images.pexels.com/photos/35289099/pexels-photo-35289099.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "caption": "कौलारू छप्परं",
+    "category": "Home",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g17",
+    "url": "/images/village-aerial.jpg",
+    "caption": "वरून गाव",
+    "category": "Home",
+    "ratio": "aspect-[4/3]",
+    "visible": true
+  },
+  {
+    "id": "g18",
+    "url": "https://images.pexels.com/photos/20212135/pexels-photo-20212135.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "पहिली लावणी",
+    "category": "Guests",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g19",
+    "url": "https://images.pexels.com/photos/17111245/pexels-photo-17111245.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "किनाऱ्यावरच्या होड्या",
+    "category": "Sea",
+    "ratio": "aspect-[4/3]",
+    "visible": true
+  },
+  {
+    "id": "g20",
+    "url": "https://images.pexels.com/photos/14596422/pexels-photo-14596422.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "चूल पेटते तेव्हा",
+    "category": "Culture",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g21",
+    "url": "https://images.pexels.com/photos/1583571/pexels-photo-1583571.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "बैलगाडीची वाट",
+    "category": "Culture",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  },
+  {
+    "id": "g22",
+    "url": "https://images.pexels.com/photos/11011089/pexels-photo-11011089.jpeg?auto=compress&cs=tinysrgb&w=1100",
+    "caption": "तव्यावरची गरम भाकरी",
+    "category": "Food",
+    "ratio": "aspect-[3/2]",
+    "visible": true
+  }
+]

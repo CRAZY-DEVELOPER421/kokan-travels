@@ -3,7 +3,7 @@ import { requireAdmin } from "../middleware/auth.js";
 import { login } from "../controllers/authController.js";
 import { getAvailability } from "../controllers/availabilityController.js";
 import { createBooking, listBookings, replaceBookings } from "../controllers/bookingController.js";
-import { addActivity, createInquiry, getData, listActivity, publicReviews, putData } from "../controllers/adminDataController.js";
+import { addActivity, createInquiry, getData, listActivity, publicGallery, publicReviews, putData } from "../controllers/adminDataController.js";
 import { blocked, hosts, prices } from "../controllers/settingsController.js";
 
 const r = Router();
@@ -16,6 +16,7 @@ r.get("/availability", wrap(getAvailability));
 r.post("/bookings", wrap(createBooking));
 r.post("/inquiries", wrap(createInquiry));
 r.get("/reviews", wrap(publicReviews));
+r.get("/gallery", wrap(publicGallery));
 
 // admin panel
 r.post("/admin/login", login);

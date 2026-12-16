@@ -28,13 +28,13 @@ export default function FinalCTA() {
         <LineReveal
           delay={0.2}
           lines={["या वेळी सुट्टी घेऊ नका.", <span key="k" className="text-[#f2c58a]">कोकणात या.</span>]}
-          className="font-mr mt-8 text-[clamp(2.6rem,8vw,6.8rem)] leading-[1.28]"
+          className="font-mr mt-8 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]"
         />
         <Reveal delay={0.4}>
           <p className="font-mr mt-8 text-[clamp(1.1rem,2.2vw,1.6rem)] leading-[1.7] text-cream/90">कोकण बघायला नाही…<br />जगायला या.</p>
-          <div className="mt-10"><Btn href="#planner" className="!text-lg !px-10 !py-4">Plan My Konkan →</Btn></div>
+          <div className="mt-10"><Btn href="/plan" className="!text-lg !px-10 !py-4">Plan My Konkan →</Btn></div>
           <p className="mt-14 font-serif text-3xl tracking-wide">Kokan<span className="italic text-laterite">Ghar</span></p>
-          <p className="font-mr text-sand mt-1">“कोकण आपलंच आहे.” ❤️</p>
+          <p className="font-mr text-sand mt-1">“कोकण आपलंच आहे.”</p>
         </Reveal>
       </div>
     </section>

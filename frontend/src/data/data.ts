@@ -39,14 +39,12 @@ export const IMG = {
 };
 
 export const NAV = [
-  { label: "Explore", href: "#explore" },
-  { label: "Experiences", href: "#experiences" },
-  { label: "3 Days", href: "#days" },
-  { label: "Stay", href: "#stay" },
-  { label: "Food", href: "#food" },
-  { label: "Konkan Map", href: "#map" },
-  { label: "Trip Planner", href: "#planner" },
-  { label: "Gallery", href: "#gallery" },
+  { label: "Home", href: "/" },
+  { label: "Experiences", href: "/experiences" },
+  { label: "3-Day Itinerary", href: "/itinerary" },
+  { label: "Stay & Food", href: "/stay-food" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Plan Trip", href: "/plan" },
 ];
 
 /* ---------- Experiences ---------- */

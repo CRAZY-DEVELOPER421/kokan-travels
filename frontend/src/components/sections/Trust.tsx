@@ -9,7 +9,7 @@ export default function Trust() {
       <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
         <div className="text-center max-w-2xl mx-auto">
           <Reveal className="flex justify-center"><Eyebrow>Trust & safety</Eyebrow></Reveal>
-          <LineReveal lines={["“खरं कोकण.", "योग्य काळजीसोबत.”"]} className="font-mr mt-5 text-[clamp(2.1rem,5vw,3.8rem)] leading-[1.35]" />
+          <LineReveal lines={["“खरं कोकण.", "योग्य काळजीसोबत.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.35]" />
         </div>
         <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
           {TRUST.map((t, i) => (

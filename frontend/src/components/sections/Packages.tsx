@@ -14,7 +14,7 @@ export default function Packages() {
       <div className="mx-auto max-w-[1500px] px-5 lg:px-10">
         <div className="max-w-3xl mb-12 md:mb-16">
           <Reveal><Eyebrow light>Packages · पद्धती</Eyebrow></Reveal>
-          <LineReveal lines={["“तुमचा कोकण.", "तुमची पद्धत.”"]} className="font-mr mt-5 text-[clamp(2.4rem,6vw,5rem)] leading-[1.28]" />
+          <LineReveal lines={["“तुमचा कोकण.", "तुमची पद्धत.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
           <Reveal delay={0.2}>
             <p className="mt-4 text-sand/80 max-w-lg">चार वेगळ्या प्रकारचे प्रवासी. एकच घर. प्रत्येकासाठी थोडा वेगळा वेग.</p>
           </Reveal>
@@ -29,7 +29,7 @@ export default function Packages() {
                 onMouseEnter={() => setAct(i)}
                 onFocus={() => setAct(i)}
                 tabIndex={0}
-                className={`group relative overflow-hidden rounded-[3px] transition-[flex] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] min-h-[470px] lg:min-h-0 ${on ? "lg:flex-[3.4]" : "lg:flex-[1]"} flex-1`}
+                className={`group relative overflow-hidden rounded-md transition-[flex] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] min-h-[470px] lg:min-h-0 ${on ? "lg:flex-[3.4]" : "lg:flex-[1]"} flex-1`}
               >
                 <img src={p.img} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ${on ? "scale-105" : "scale-100"}`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />

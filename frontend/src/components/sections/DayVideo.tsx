@@ -50,7 +50,7 @@ export default function DayVideo() {
 
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
         <p className="text-xs tracking-[0.5em] text-gold font-semibold">A DAY IN KOKANGHAR</p>
-        <h2 className="font-mr mt-5 text-[clamp(2rem,6vw,5rem)] leading-[1.35] max-w-5xl drop-shadow-[0_4px_30px_rgba(0,0,0,.7)]">
+        <h2 className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.35] max-w-5xl drop-shadow-[0_4px_30px_rgba(0,0,0,.7)]">
           “एका दिवसात किती कोकण जगता येतं?”
         </h2>
       </div>

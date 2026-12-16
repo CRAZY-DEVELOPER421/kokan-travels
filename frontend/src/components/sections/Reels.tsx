@@ -20,7 +20,7 @@ export default function Reels() {
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5">
           <Reveal><Eyebrow light>Guest content · रील</Eyebrow></Reveal>
-          <LineReveal lines={["“तुम्ही आठवणी घेऊन या.", "कथा आम्ही शूट करू.”"]} className="font-mr mt-5 text-[clamp(2.1rem,4.6vw,3.8rem)] leading-[1.4]" />
+          <LineReveal lines={["“तुम्ही आठवणी घेऊन या.", "कथा आम्ही शूट करू.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.4]" />
           <Reveal delay={0.2}>
             <p className="mt-5 text-sand/80 max-w-md">तुम्ही जगा, आम्ही टिपू. तुमच्या तीन दिवसांची एक सुंदर रील, निवडक फोटो — हवं असेल तर. नको असेल तर फोन खिशातच.</p>
             <ul className="mt-6 space-y-2">

@@ -108,7 +108,7 @@ export default function Planner() {
       <div className="mx-auto max-w-[1300px] px-5 lg:px-10">
         <div className="max-w-3xl">
           <Reveal><Eyebrow>Trip Planner · प्लॅनर</Eyebrow></Reveal>
-          <LineReveal lines={["“तुमचं कोकण,", "आम्ही प्लॅन करतो.”"]} className="font-mr mt-5 text-[clamp(2.3rem,5.6vw,4.6rem)] leading-[1.28]" />
+          <LineReveal lines={["“तुमचं कोकण,", "आम्ही प्लॅन करतो.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
         </div>
 
         <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -121,7 +121,6 @@ export default function Planner() {
                     onClick={() => setWho(w.id)}
                     className={`rounded-md border p-4 text-center transition cursor-pointer ${who === w.id ? "border-laterite bg-laterite/10 shadow-inner" : "border-soil/20 bg-white/40 hover:border-soil/60"}`}
                   >
-                    <span className="block text-3xl">{w.e}</span>
                     <span className="block mt-1 font-semibold text-sm">{w.l}</span>
                   </button>
                 ))}
@@ -207,7 +206,7 @@ export default function Planner() {
 
               <div className="relative mt-7 flex flex-wrap gap-3">
                 <Btn onClick={() => openBooking({ pkg: res.pkg.id, adults: people, food: food === "Vegetarian" ? "veg" : food === "Seafood" ? "seafood" : "nonveg" })}>Plan My Trip</Btn>
-                <Btn variant="ghost" href={wa}>💬 Talk to KokanGhar</Btn>
+                <Btn variant="ghost" href={wa}>Talk to KokanGhar</Btn>
               </div>
               <p className="relative mt-4 text-[0.72rem] text-sand/50">Estimate only — final price is confirmed at booking. No hidden charges.</p>
             </div>

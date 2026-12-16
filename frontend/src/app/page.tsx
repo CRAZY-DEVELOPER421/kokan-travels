@@ -1,5 +1,17 @@
-import Site from "@/components/Site";
+import FinalCTA from "@/components/sections/FinalCTA";
+import Hero from "@/components/sections/Hero";
+import Packages from "@/components/sections/Packages";
+import Trust from "@/components/sections/Trust";
+import WhatIs from "@/components/sections/WhatIs";
 
 export default function Page() {
-  return <Site />;
+  return (
+    <>
+      <Hero />
+      <WhatIs />
+      <Packages />
+      <Trust />
+      <FinalCTA />
+    </>
+  );
 }

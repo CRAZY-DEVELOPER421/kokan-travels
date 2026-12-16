@@ -371,8 +371,8 @@ function Wizard() {
                   <p className="text-xs tracking-[0.3em] text-gold">{pkg.name}</p>
                   <p className="font-mr text-lg mt-1">{pkg.mr}</p>
                   <div className="mt-4 space-y-1 text-sm text-sand">
-                    <p>📅 {d.date ? fmt(d.date).replace(/, \d{4}$/, "") : "Date: —"}</p>
-                    <p>👥 {guests} guest{guests > 1 ? "s" : ""}</p>
+                    <p>{d.date ? fmt(d.date).replace(/, \d{4}$/, "") : "Date: —"}</p>
+                    <p>{guests} guest{guests > 1 ? "s" : ""}</p>
                   </div>
                   <p className="mt-5 text-xs text-sand/60">Total so far</p>
                   <p className="font-serif text-4xl">{inr(calc.total)}</p>
@@ -420,11 +420,11 @@ function Confirmation({ b }: { b: BookingT }) {
       </div>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Btn href={waLink(`नमस्कार KokanGhar! माझा Booking ID ${b.id} आहे.`)}>💬 WhatsApp support</Btn>
+        <Btn href={waLink(`नमस्कार KokanGhar! माझा Booking ID ${b.id} आहे.`)}>WhatsApp support</Btn>
         <Btn variant="outline" onClick={() => window.print()}>Print / save</Btn>
       </div>
       <img src={IMG.night} alt="" className="mt-10 rounded-md h-44 w-full object-cover" />
-      <p className="font-mr text-xl mt-5 text-soil/80">कोकण आपलंच आहे. ❤️</p>
+      <p className="font-mr text-xl mt-5 text-soil/80">कोकण आपलंच आहे.</p>
     </div>
   );
 }

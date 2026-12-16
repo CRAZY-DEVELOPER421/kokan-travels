@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { SEASONS } from "@/data/data";
@@ -32,25 +34,25 @@ export default function Seasons() {
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="max-w-3xl">
           <Reveal><Eyebrow light>Konkan by season · ऋतू</Eyebrow></Reveal>
-          <LineReveal lines={["वर्षभर", "एकच कोकण नाही."]} className="font-mr mt-5 text-[clamp(2.4rem,6vw,5rem)] leading-[1.28]" />
+          <LineReveal lines={["वर्षभर", "एकच कोकण नाही."]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
           <Reveal delay={0.2}><p className="mt-4 opacity-80 max-w-lg">प्रत्येक ऋतूत गाव वेगळं बोलतं. तुमची सहल तुमच्या ऋतूसारखी.</p></Reveal>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-3">
           {SEASONS.map((x, i) => (
             <button key={x.id} onClick={() => setK(i)} className={`rounded-full px-5 py-2.5 font-semibold text-sm border transition cursor-pointer ${k === i ? "bg-cream text-soil border-cream" : "border-current/40 hover:border-current opacity-80"}`}>
-              <span className="mr-1.5">{x.e}</span>{x.name} <span className="font-mr font-normal opacity-70">· {x.mr}</span>
+              {x.name} <span className="font-mr font-normal opacity-70">· {x.mr}</span>
             </button>
           ))}
         </div>
 
         <div className="mt-10 grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden rounded-[3px] shadow-2xl">
+          <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden rounded-md shadow-2xl">
             <AnimatePresence mode="sync">
-              <motion.img key={S.id} src={S.img} alt={S.name} initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0 h-full w-full object-cover" />
+              <motion.img key={S.id} src={img(S.img)} alt={S.name} initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0 h-full w-full object-cover" />
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-            <p className="absolute bottom-4 left-5 font-serif italic text-3xl text-cream">{S.e} {S.name}</p>
+            <p className="absolute bottom-4 left-5 font-serif italic text-3xl text-cream">{S.name}</p>
           </div>
           <div className="lg:col-span-5">
             <AnimatePresence mode="wait">

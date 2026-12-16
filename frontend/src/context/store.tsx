@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { PACKAGES, type Pkg } from "@/data/data";
+import { GALLERY, PACKAGES, setWaNumber, type Pkg } from "@/data/data";
 import { api } from "@/lib/api";
 
 /* ------------------------------------------------------------------
@@ -37,12 +37,18 @@ export type Booking = {
 
 export type Host = { id: string; name: string; place: string; rooms: number; phone: string; active: boolean };
 
+export type GalleryPhoto = { id: string; url: string; caption: string; category: string; ratio?: string };
+export type PublicReview = { id: string; name: string; place: string; rating: number; text: string };
+export type Contact = { businessName?: string; phone?: string; whatsapp?: string; email?: string; address?: string };
+
 type Availability = {
   blocked: string[];
   counts: Record<string, number>;
   prices: Record<string, number>;
   host: Host | null;
   maxGuestsPerDay?: number;
+  bookingsOpen?: boolean;
+  contact?: Contact;
 };
 
 let avail: Availability = { blocked: [], counts: {}, prices: {}, host: null };
@@ -50,12 +56,15 @@ let avail: Availability = { blocked: [], counts: {}, prices: {}, host: null };
 export async function refreshAvailability() {
   try {
     avail = await api<Availability>("/availability");
+    setWaNumber(avail.contact?.whatsapp);
     window.dispatchEvent(new Event("kg-avail"));
   } catch {
     /* backend offline: site keeps working with defaults */
   }
 }
 
+export const getContact = (): Contact => avail.contact ?? {};
+export const bookingsOpen = () => avail.bookingsOpen !== false;
 export const getBlocked = () => avail.blocked;
 export const getPrices = () => avail.prices;
 export const getHosts = (): Host[] => (avail.host ? [avail.host] : []);
@@ -87,6 +96,9 @@ type Ctx = {
   bookingInit: BookingInit;
   openBooking: (init?: BookingInit) => void;
   closeBooking: () => void;
+  gallery: GalleryPhoto[] | null;
+  reviews: PublicReview[];
+  contact: Contact;
   galleryFilter: string;
   setGalleryFilter: (f: string) => void;
 };
@@ -98,6 +110,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [bookingOpen, setOpen] = useState(false);
   const [bookingInit, setInit] = useState<BookingInit>();
   const [galleryFilter, setGalleryFilter] = useState("All");
+  const [gallery, setGallery] = useState<GalleryPhoto[] | null>(null);
+  const [reviews, setReviews] = useState<PublicReview[]>([]);
+  const [contact, setContact] = useState<Contact>({});
+
+  useEffect(() => {
+    // photos and reviews come from the database (managed in the admin panel)
+    api<GalleryPhoto[]>("/gallery")
+      .then(setGallery)
+      .catch(() => setGallery(GALLERY.map((g, i) => ({ id: "f" + i, url: g.src, caption: g.cap, category: g.cat, ratio: g.ratio }))));
+    api<PublicReview[]>("/reviews").then(setReviews).catch(() => {});
+    const h = () => setContact({ ...getContact() });
+    window.addEventListener("kg-avail", h);
+    return () => window.removeEventListener("kg-avail", h);
+  }, []);
 
   useEffect(() => {
     refreshAvailability();
@@ -115,7 +141,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const closeBooking = useCallback(() => setOpen(false), []);
 
   return (
-    <StoreCtx.Provider value={{ bookingOpen, bookingInit, openBooking, closeBooking, galleryFilter, setGalleryFilter }}>
+    <StoreCtx.Provider value={{ bookingOpen, bookingInit, openBooking, closeBooking, gallery, reviews, contact, galleryFilter, setGalleryFilter }}>
       {children}
     </StoreCtx.Provider>
   );

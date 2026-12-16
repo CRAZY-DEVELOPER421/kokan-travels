@@ -1,31 +1,33 @@
 import { db } from "../services/db.js";
-import { MAX_GUESTS_PER_DAY } from "../config/env.js";
+import { getSettings } from "../services/settings.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
 // Public: create a booking from the website wizard.
-export function createBooking(req, res) {
+export async function createBooking(req, res) {
   const b = req.body || {};
   if (!b.id || !b.name || !b.phone || !b.email || !b.date) throw fail(400, "Missing booking details.");
   const guests = Number(b.adults || 0) + Number(b.children || 0);
   if (guests < 1) throw fail(400, "At least one guest is required.");
 
-  const bookings = db.get("bookings");
+  const settings = await getSettings();
+  if (settings.bookingsOpen === false) throw fail(503, "Bookings are paused right now. Please contact us on WhatsApp.");
+  const bookings = await db.get("bookings");
   if (bookings.some((x) => x.id === b.id)) throw fail(409, "Duplicate booking id.");
-  if (db.get("blocked").includes(b.date)) throw fail(409, "This date is fully booked — please pick another.");
+  if ((await db.get("blocked")).includes(b.date)) throw fail(409, "This date is fully booked. Please pick another.");
   const booked = bookings
     .filter((x) => x.date === b.date && x.status !== "Cancelled")
     .reduce((s, x) => s + x.adults + x.children, 0);
-  const left = MAX_GUESTS_PER_DAY - booked;
+  const left = settings.maxGuestsPerDay - booked;
   if (guests > left) throw fail(409, `Only ${left} spots left on this date. Please reduce guests or change the date.`);
 
-  db.set("bookings", [b, ...bookings]);
+  await db.set("bookings", [b, ...bookings]);
   res.status(201).json(b);
 }
 
 // Admin
-export const listBookings = (_req, res) => res.json(db.get("bookings"));
-export function replaceBookings(req, res) {
+export const listBookings = async (_req, res) => res.json(await db.get("bookings"));
+export async function replaceBookings(req, res) {
   if (!Array.isArray(req.body)) throw fail(400, "Expected an array.");
-  res.json(db.set("bookings", req.body));
+  res.json(await db.set("bookings", req.body));
 }

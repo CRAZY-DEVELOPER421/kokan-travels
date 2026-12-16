@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { IMG } from "@/data/data";
@@ -39,7 +41,7 @@ export default function DayVideo() {
     <section ref={ref} id="day-in-kokanghar" className="relative h-[92svh] min-h-[560px] bg-black overflow-hidden text-cream">
       <AnimatePresence>
         <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.6 }}>
-          <img src={s.img} alt={s.mr} className="h-full w-full object-cover animate-kenburns" style={{ objectPosition: s.pos, animationDuration: "9s" }} />
+          <img src={img(s.img)} alt={s.mr} className="h-full w-full object-cover animate-kenburns" style={{ objectPosition: s.pos, animationDuration: "9s" }} />
         </motion.div>
       </AnimatePresence>
       <div className="absolute inset-0 transition-all duration-[2000ms]" style={{ background: `linear-gradient(180deg, rgba(20,14,40,${0.1 + night * 0.45}), rgba(10,6,4,${0.35 + night * 0.35}))` }} />
@@ -50,7 +52,7 @@ export default function DayVideo() {
 
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
         <p className="text-xs tracking-[0.5em] text-gold font-semibold">A DAY IN KOKANGHAR</p>
-        <h2 className="font-mr mt-5 text-[clamp(2rem,6vw,5rem)] leading-[1.35] max-w-5xl drop-shadow-[0_4px_30px_rgba(0,0,0,.7)]">
+        <h2 className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.35] max-w-5xl drop-shadow-[0_4px_30px_rgba(0,0,0,.7)]">
           “एका दिवसात किती कोकण जगता येतं?”
         </h2>
       </div>

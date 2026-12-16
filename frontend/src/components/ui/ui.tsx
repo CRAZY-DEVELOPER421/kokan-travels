@@ -29,7 +29,7 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark light={light} />
       <span className={`font-serif text-[1.65rem] leading-none tracking-tight font-semibold ${light ? "text-cream" : "text-soil"}`}>
-        Kokan<span className="text-laterite italic">Ghar</span>
+        Kokan<span className={`italic ${light ? "text-[#f0a07f]" : "text-laterite"}`}>Ghar</span>
       </span>
     </span>
   );
@@ -37,7 +37,7 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
 
 /* ---------------- Reveal helpers ---------------- */
 export function Reveal({
-  children, delay = 0, y = 28, className = "", as = "div", style,
+  children, delay = 0, y = 16, className = "", as = "div", style,
 }: { children: ReactNode; delay?: number; y?: number; className?: string; as?: "div" | "p" | "li" | "span"; style?: CSSProperties }) {
   const M = motion[as] as typeof motion.div;
   return (
@@ -45,7 +45,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
       style={style}
     >
@@ -67,7 +67,7 @@ export function LineReveal({
             initial={{ y: "110%" }}
             whileInView={{ y: 0 }}
             viewport={{ once: true, margin: "-8% 0px" }}
-            transition={{ duration: 1.15, delay: delay + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: delay + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             {l}
           </motion.span>
@@ -79,7 +79,7 @@ export function LineReveal({
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className={`font-sans text-[0.78rem] uppercase tracking-[0.28em] font-semibold flex items-center gap-3 ${light ? "text-gold" : "text-laterite"}`}>
+    <p className={`font-sans text-[0.78rem] uppercase tracking-[0.2em] font-semibold flex items-center gap-3 ${light ? "text-gold" : "text-laterite"}`}>
       <span className={`h-px w-8 ${light ? "bg-gold" : "bg-laterite"}`} />
       {children}
     </p>
@@ -93,11 +93,11 @@ export function Btn({
   variant?: "primary" | "ghost" | "light" | "dark" | "outline"; type?: "button" | "submit";
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-sans font-semibold text-[0.95rem] tracking-wide transition-all duration-300 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap";
+    "inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-sans font-semibold text-[0.95rem] transition-colors duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap";
   const v = {
-    primary: "bg-laterite text-cream hover:bg-laterite-dark hover:-translate-y-0.5 shadow-[0_8px_24px_-8px_rgba(180,72,43,.7)]",
-    dark: "bg-soil text-cream hover:bg-soil-deep hover:-translate-y-0.5",
-    light: "bg-cream text-soil hover:bg-white hover:-translate-y-0.5",
+    primary: "bg-laterite text-cream hover:bg-laterite-dark",
+    dark: "bg-soil text-cream hover:bg-soil-deep",
+    light: "bg-cream text-soil hover:bg-white",
     ghost: "border border-cream/60 text-cream hover:bg-cream/15",
     outline: "border border-soil/40 text-soil hover:bg-soil hover:text-cream",
   }[variant];
@@ -290,7 +290,7 @@ export function SoundToggle() {
       aria-label="Toggle sea sound"
       className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full bg-soil/90 text-cream pl-3 pr-4 py-2 text-sm font-medium backdrop-blur hover:bg-soil transition cursor-pointer shadow-lg"
     >
-      <span className="text-lg">{on ? "🌊" : "🔈"}</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M4 10v4h4l5 4V6L8 10H4z" />{on && <path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" />}</svg>
       <span className="hidden sm:inline">{on ? "समुद्राचा आवाज चालू" : "समुद्राचा आवाज ऐका"}</span>
     </button>
   );

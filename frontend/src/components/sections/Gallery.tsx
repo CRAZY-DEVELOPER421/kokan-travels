@@ -2,14 +2,19 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { GALLERY, GALLERY_FILTERS } from "@/data/data";
+import { GALLERY_FILTERS } from "@/data/data";
 import { useStore } from "@/context/store";
 import { Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
 
+const RATIOS = ["aspect-[4/3]", "aspect-[4/5]", "aspect-[3/2]", "aspect-[4/5]", "aspect-[3/2]", "aspect-[4/3]"];
+
 export default function Gallery() {
-  const { galleryFilter: f, setGalleryFilter } = useStore();
+  const { galleryFilter: f, setGalleryFilter, gallery } = useStore();
   const [lb, setLb] = useState<number | null>(null);
-  const items = useMemo(() => GALLERY.filter((g) => f === "All" || g.cat === f), [f]);
+  const items = useMemo(
+    () => (gallery ?? []).filter((g) => f === "All" || g.category === f).map((g, i) => ({ src: g.url, cap: g.caption, ratio: g.ratio ?? RATIOS[i % RATIOS.length] })),
+    [gallery, f]
+  );
 
   useEffect(() => {
     if (lb === null) return;
@@ -27,7 +32,7 @@ export default function Gallery() {
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="max-w-3xl">
           <Reveal><Eyebrow>Gallery · छायाचित्रं</Eyebrow></Reveal>
-          <LineReveal lines={["कोकणाचे क्षण"]} className="font-mr mt-5 text-[clamp(2.4rem,6vw,5rem)] leading-[1.3]" />
+          <LineReveal lines={["कोकणाचे क्षण"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.3]" />
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">
@@ -43,13 +48,14 @@ export default function Gallery() {
         </div>
 
         <motion.div key={f} initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.06 } } }} className="mt-10 columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4">
-          {items.length === 0 && <p className="text-soil/60">Coming soon…</p>}
+          {gallery === null && <p className="text-soil/60">Loading photos…</p>}
+          {gallery !== null && items.length === 0 && <p className="text-soil/60">No photos in this category yet.</p>}
           {items.map((g, i) => (
             <motion.figure
               key={g.src + i}
               variants={{ h: { opacity: 0, y: 30 }, s: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } } }}
               onClick={() => setLb(i)}
-              className="group relative mb-3 md:mb-4 break-inside-avoid overflow-hidden rounded-[3px] cursor-zoom-in bg-sand"
+              className="group relative mb-3 md:mb-4 break-inside-avoid overflow-hidden rounded-md cursor-zoom-in bg-sand"
             >
               <div className={g.ratio}>
                 <img src={g.src} alt={g.cap} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-110" />
@@ -60,7 +66,6 @@ export default function Gallery() {
             </motion.figure>
           ))}
         </motion.div>
-        <p className="mt-6 text-xs text-soil/45">Gallery is managed from the admin panel — replace with your own guest & host photography.</p>
       </div>
 
       <AnimatePresence>

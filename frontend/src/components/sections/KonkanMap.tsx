@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import gsap from "gsap";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -95,10 +97,10 @@ export default function KonkanMap() {
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="text-center max-w-3xl mx-auto">
           <Reveal className="flex justify-center"><Eyebrow>Konkan Map · नकाशा</Eyebrow></Reveal>
-          <LineReveal lines={["“चला… कोकण फिरूया.”"]} className="font-mr mt-5 text-[clamp(2.3rem,6vw,5rem)] leading-[1.3]" />
+          <LineReveal lines={["“चला… कोकण फिरूया.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.3]" />
           <Reveal delay={0.2}>
             <p className="mt-4 text-lg text-soil/75">
-              <span className="font-mr">Mumbai ते Konkan — आणि मग कोकणाच्या मुळापर्यंत.</span>
+              <span className="font-mr">Mumbai ते Konkan, आणि मग कोकणाच्या मुळापर्यंत.</span>
             </p>
           </Reveal>
         </div>
@@ -107,7 +109,7 @@ export default function KonkanMap() {
           {/* MAP */}
           <div ref={wrap} className="lg:col-span-7 relative">
             <div className="relative rounded-md border-[3px] border-soil/70 bg-[#f7efd9] shadow-[0_30px_60px_-30px_rgba(58,34,22,.6)] p-1.5">
-              <div className="rounded-[3px] overflow-hidden border border-soil/40">
+              <div className="rounded-md overflow-hidden border border-soil/40">
                 <svg viewBox="0 0 600 860" className="w-full h-auto block" role="img" aria-label="Illustrated map of the Konkan route from Mumbai to Sawantwadi">
                   <defs>
                     <linearGradient id="sea" x1="0" x2="1">
@@ -150,7 +152,7 @@ export default function KonkanMap() {
                       return <path key={k} d={`M${x - 26} ${y + 24} L${x} ${y - 14} L${x + 26} ${y + 24}Z`} opacity={0.85} />;
                     })}
                   </g>
-                  <text x="556" y="430" fontFamily="Kalam" fontSize="16" fill="#3f5a38" transform="rotate(90 556 430)" textAnchor="middle" opacity="0.85">सह्याद्री</text>
+                  <text x="556" y="430" fontFamily="Cormorant Garamond" fontStyle="italic" fontSize="16" fill="#3f5a38" transform="rotate(90 556 430)" textAnchor="middle" opacity="0.85">सह्याद्री</text>
 
                   {/* river lines */}
                   {["M530 120 C470 150 400 140 330 190 C290 215 250 190 238 125", "M520 500 C440 520 380 470 330 500 C290 520 250 490 220 480", "M510 700 C450 690 400 740 330 720 C270 705 220 690 190 670"].map((d, i) => (
@@ -183,9 +185,9 @@ export default function KonkanMap() {
 
                   {/* labels */}
                   <text x="80" y="330" fontFamily="Cormorant Garamond" fontStyle="italic" fontSize="26" fill="#2f5568" opacity="0.8" transform="rotate(-8 80 330)">Arabian Sea</text>
-                  <text x="62" y="362" fontFamily="Kalam" fontSize="18" fill="#2f5568" opacity="0.8" transform="rotate(-8 62 362)">अरबी समुद्र</text>
-                  <text x="395" y="60" fontFamily="Kalam" fontSize="16" fill="#6b4a2e" opacity="0.7">महाराष्ट्र</text>
-                  <text x="395" y="800" fontFamily="Kalam" fontSize="15" fill="#6b4a2e" opacity="0.7">→ गोवा</text>
+                  <text x="62" y="362" fontFamily="Cormorant Garamond" fontStyle="italic" fontSize="18" fill="#2f5568" opacity="0.8" transform="rotate(-8 62 362)">अरबी समुद्र</text>
+                  <text x="395" y="60" fontFamily="Cormorant Garamond" fontStyle="italic" fontSize="16" fill="#6b4a2e" opacity="0.7">महाराष्ट्र</text>
+                  <text x="395" y="800" fontFamily="Cormorant Garamond" fontStyle="italic" fontSize="15" fill="#6b4a2e" opacity="0.7">→ गोवा</text>
 
                   {/* compass */}
                   <g transform="translate(70 790)" stroke="#3a2216" fill="none">
@@ -266,7 +268,7 @@ export default function KonkanMap() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-hand text-soil/70 text-lg">🚆 मुंबई → कुडाळ रेल्वेने · 🚗 पुढे गावच्या वाटेने</p>
+              <p className="font-hand text-soil/70 text-lg">मुंबई → कुडाळ रेल्वेने · 🚗 पुढे गावच्या वाटेने</p>
               <button onClick={replay} className="text-sm font-semibold text-laterite hover:text-laterite-dark underline underline-offset-4 cursor-pointer">
                 ↻ प्रवास पुन्हा पाहा
               </button>
@@ -305,8 +307,8 @@ export default function KonkanMap() {
 
                 <div className="mt-5 grid grid-cols-2 gap-2.5">
                   {place.imgs.map((im, k) => (
-                    <div key={k} className="aspect-[4/3] overflow-hidden rounded-[3px]">
-                      <img src={im} alt={`${place.name} ${k + 1}`} loading="lazy" className="h-full w-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
+                    <div key={k} className="aspect-[4/3] overflow-hidden rounded-md">
+                      <img src={img(im)} alt={`${place.name} ${k + 1}`} loading="lazy" className="h-full w-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
                     </div>
                   ))}
                 </div>
@@ -329,7 +331,7 @@ export default function KonkanMap() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Btn href="#planner">Explore this place →</Btn>
+                  <Btn href="/plan">Explore this place</Btn>
                   {idx < PLACES.length - 1 && (
                     <Btn variant="outline" onClick={() => setSel(PLACES[idx + 1].id)}>Next stop</Btn>
                   )}

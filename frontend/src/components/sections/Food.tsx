@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { IMG, SEASONS } from "@/data/data";
@@ -46,7 +48,7 @@ export default function Food() {
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="max-w-4xl">
           <Reveal><Eyebrow light>Food · चव</Eyebrow></Reveal>
-          <LineReveal lines={["“कोकणाची चव,", "घरच्या अंगणातून.”"]} className="font-mr mt-5 text-[clamp(2.4rem,6.4vw,5.4rem)] leading-[1.28]" />
+          <LineReveal lines={["“कोकणाची चव,", "घरच्या अंगणातून.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
         </div>
 
         <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] gap-2.5 [grid-auto-flow:dense]">
@@ -57,14 +59,14 @@ export default function Food() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-5% 0px" }}
               transition={{ duration: 0.9, delay: (i % 4) * 0.07 }}
-              className={`group relative overflow-hidden rounded-[3px] ${t.cls}`}
+              className={`group relative overflow-hidden rounded-md ${t.cls}`}
               style={{ background: t.bg }}
             >
-              {t.img && <img src={t.img} alt={t.en} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" style={{ objectPosition: t.pos }} />}
+              {t.img && <img src={img(t.img)} alt={t.en} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" style={{ objectPosition: t.pos }} />}
               {t.img && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />}
               {!t.img && (
                 <div className="absolute inset-0 grid place-items-center transition-transform duration-700 group-hover:scale-110">
-                  {t.kokum ? <Kokum /> : <span className="text-6xl md:text-7xl opacity-90">{t.emoji}</span>}
+                  {t.kokum ? <Kokum /> : null}
                 </div>
               )}
               <div className="absolute left-4 bottom-3">
@@ -79,13 +81,13 @@ export default function Food() {
         <div className="mt-24 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
             <Reveal><Eyebrow light>Seasonal kitchen</Eyebrow></Reveal>
-            <LineReveal lines={["आज काय शिजतंय?"]} className="font-mr mt-4 text-[clamp(2.3rem,5vw,4rem)] leading-[1.3]" />
+            <LineReveal lines={["आज काय शिजतंय?"]} className="font-mr mt-4 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.3]" />
             <Reveal delay={0.2}>
-              <p className="mt-4 text-sand/80 max-w-md">मेनू कार्ड नाही. ऋतू ठरवतो. माई बाजारात नाही — परसात आणि समुद्रात जाते.</p>
+              <p className="mt-4 text-sand/80 max-w-md">मेनू कार्ड नाही. ऋतू ठरवतो. माई बाजारात नाही, परसात आणि समुद्रात जाते.</p>
               <div className="mt-7 flex gap-2">
                 {SEASONS.map((x, k) => (
                   <button key={x.id} onClick={() => setS(k)} className={`rounded-full px-4 py-2 text-sm font-semibold border transition cursor-pointer ${s === k ? "bg-gold text-soil-deep border-gold" : "border-cream/30 hover:border-cream"}`}>
-                    {x.e} <span className="font-mr font-normal">{x.mr}</span>
+                    <span className="font-mr font-normal">{x.mr}</span>
                   </button>
                 ))}
               </div>
@@ -103,11 +105,11 @@ export default function Food() {
                   <ul className="mt-4 space-y-2.5">
                     {S.food.map((f) => (
                       <li key={f} className="font-hand text-[1.45rem] md:text-[1.75rem] leading-snug text-cream/95 flex gap-3 border-b border-dashed border-cream/20 pb-2">
-                        <span className="text-gold">✦</span>{f}
+                        <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />{f}
                       </li>
                     ))}
                   </ul>
-                  <p className="font-hand text-sand/70 mt-5">— माईच्या चुलीवरून, ताजं आणि गरम.</p>
+                  <p className="font-hand text-sand/70 mt-5">माईच्या चुलीवरून, ताजं आणि गरम.</p>
                 </motion.div>
               </AnimatePresence>
             </div>

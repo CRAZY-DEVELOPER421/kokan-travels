@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { motion } from "framer-motion";
 import { CONTENT_ADDONS, IMG } from "@/data/data";
 import { inr, useStore } from "@/context/store";
@@ -20,9 +22,9 @@ export default function Reels() {
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5">
           <Reveal><Eyebrow light>Guest content · रील</Eyebrow></Reveal>
-          <LineReveal lines={["“तुम्ही आठवणी घेऊन या.", "कथा आम्ही शूट करू.”"]} className="font-mr mt-5 text-[clamp(2.1rem,4.6vw,3.8rem)] leading-[1.4]" />
+          <LineReveal lines={["“तुम्ही आठवणी घेऊन या.", "कथा आम्ही शूट करू.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.4]" />
           <Reveal delay={0.2}>
-            <p className="mt-5 text-sand/80 max-w-md">तुम्ही जगा, आम्ही टिपू. तुमच्या तीन दिवसांची एक सुंदर रील, निवडक फोटो — हवं असेल तर. नको असेल तर फोन खिशातच.</p>
+            <p className="mt-5 text-sand/80 max-w-md">तुम्ही जगा, आम्ही टिपू. तुमच्या तीन दिवसांची एक सुंदर रील, निवडक फोटो, हवं असेल तर. नको असेल तर फोन खिशातच.</p>
             <ul className="mt-6 space-y-2">
               {CONTENT_ADDONS.filter((c) => c.price).map((c) => (
                 <li key={c.id} className="flex items-center justify-between border-b border-cream/15 pb-2">
@@ -47,7 +49,7 @@ export default function Reels() {
                 transition={{ duration: 1.1, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative w-1/4 max-w-[190px] aspect-[9/16] rounded-[20px] overflow-hidden border-[3px] border-cream/20 bg-black shadow-2xl"
               >
-                <img src={r.img} alt={r.cap} loading="lazy" className="absolute inset-0 h-full w-full object-cover animate-kenburns group-hover:[animation-duration:10s]" style={{ objectPosition: r.pos }} />
+                <img src={img(r.img)} alt={r.cap} loading="lazy" className="absolute inset-0 h-full w-full object-cover animate-kenburns group-hover:[animation-duration:10s]" style={{ objectPosition: r.pos }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
                 <span className="absolute top-2.5 right-2.5 text-[0.6rem] bg-black/50 rounded-full px-2 py-0.5">{r.t}</span>
                 <div className="absolute inset-0 grid place-items-center">

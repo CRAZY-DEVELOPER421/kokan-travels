@@ -2,7 +2,7 @@ import { Eyebrow } from "@/components/ui/ui";
 
 const STATS = [
   ["3 दिवस", "2 रात्री, एका कुटुंबाच्या घरात"],
-  ["14", "पाहुणे प्रतिदिन — गर्दी नाही"],
+  ["14", "पाहुणे प्रतिदिन, गर्दी नाही"],
   ["100%", "स्थानिक यजमान, स्थानिक जेवण"],
   ["4", "सहलीचे प्रकार: कुटुंब, जोडी, मित्र, एकटं"],
 ];
@@ -17,13 +17,13 @@ export default function Overview() {
         </div>
         <div className="lg:col-span-6 space-y-4 text-soil/80 text-[1.05rem] leading-[1.8]">
           <p>
-            KokanGhar is a small homestay experience in Sindhudurg, run with local families rather than a hotel staff. You live in a
-            tiled-roof village house, eat what the household eats, and spend three days doing what the village actually does.
+            KokanGhar is a homestay in a Sindhudurg village. You stay in a family's tiled-roof house and eat the same food they eat.
+            The three days follow the village's own routine.
           </p>
           <p>
-            Mornings start with chai in the courtyard and a walk through the farm. Afternoons belong to the fishing village and the sea.
-            Evenings end around a shekoti fire, with aaji telling stories until the night gets quiet. Nothing is staged and there is no
-            fixed schedule to rush through.
+            Mornings begin with chai in the courtyard and a walk to the farm. After lunch you go to the fishing village and the sea.
+            In the evening there is a fire in the courtyard and aaji tells stories. There is no fixed schedule, so you can slow down
+            or skip anything.
           </p>
         </div>
       </div>

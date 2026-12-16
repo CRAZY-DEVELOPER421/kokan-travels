@@ -54,7 +54,7 @@ export default function Bookings() {
     const b: Booking = {
       id: "KG-" + Date.now().toString(36).toUpperCase(), createdAt: new Date().toISOString(),
       pkg: pkg.id, pkgName: pkg.name, date: nb.date, adults: nb.adults, children: nb.children,
-      name: nb.name.trim(), phone: nb.phone.trim(), email: nb.email.trim(), food: "—", allergies: "", pickup: "self",
+      name: nb.name.trim(), phone: nb.phone.trim(), email: nb.email.trim(), food: "-", allergies: "", pickup: "self",
       pickupDetail: "Added by admin", content: "none", extras: [], total, paid: 0, payMethod: "Offline",
       paymentStatus: "Pending", status: "Confirmed", notes: nb.notes,
     };
@@ -109,14 +109,14 @@ export default function Bookings() {
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
               <p><span className="text-muted">Guest:</span> <b>{sel.name}</b></p>
               <p><span className="text-muted">Phone:</span> <a className="underline" href={`tel:${sel.phone}`}>{sel.phone}</a></p>
-              <p><span className="text-muted">Email:</span> {sel.email || "—"}</p>
+              <p><span className="text-muted">Email:</span> {sel.email || "-"}</p>
               <p><span className="text-muted">Start date:</span> {fmtDate(sel.date)}</p>
               <p><span className="text-muted">Package:</span> {sel.pkgName}</p>
               <p><span className="text-muted">Guests:</span> {sel.adults} adults, {sel.children} children</p>
               <p><span className="text-muted">Food:</span> {sel.food}{sel.allergies ? ` (${sel.allergies})` : ""}</p>
               <p><span className="text-muted">Pickup:</span> {sel.pickupDetail || sel.pickup}</p>
-              <p><span className="text-muted">Host:</span> {sel.host ?? "—"}</p>
-              <p><span className="text-muted">Booked on:</span> {sel.createdAt ? fmtDate(sel.createdAt) : "—"}</p>
+              <p><span className="text-muted">Host:</span> {sel.host ?? "-"}</p>
+              <p><span className="text-muted">Booked on:</span> {sel.createdAt ? fmtDate(sel.createdAt) : "-"}</p>
             </div>
             <div className="grid sm:grid-cols-3 gap-4">
               <Field label="Booking status">

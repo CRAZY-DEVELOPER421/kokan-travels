@@ -10,14 +10,14 @@ import { useStore } from "@/context/store";
 import { Btn, Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
 
 const PARTS = [
-  { k: "कौलारू छप्पर", en: "Tiled roof", img: IMG.tiledHouse, pos: "center", note: "पावसाचा आवाज थेट कौलांवर — आणि आत मात्र कोरडं, उबदार." },
+  { k: "कौलारू छप्पर", en: "Tiled roof", img: IMG.tiledHouse, pos: "center", note: "पावसाचा आवाज थेट कौलांवर, आणि आत मात्र कोरडं, उबदार." },
   { k: "मातीच्या भिंती", en: "Mud walls", img: IMG.veranda, pos: "30% 50%", note: "उन्हाळ्यातही थंड राहणाऱ्या भिंती. निसर्गाचा खरा एसी." },
   { k: "अंगण", en: "Courtyard", img: IMG.hero, pos: "center", note: "तुळशी वृंदावन, सडा-रांगोळी आणि सकाळचा चहा." },
-  { k: "लाकडी फर्निचर", en: "Wooden furniture", img: IMG.veranda, pos: "80% 60%", note: "जुने पाट, झोपाळा आणि लाकडी खांब — पिढ्यान्‌पिढ्या वापरलेले." },
+  { k: "लाकडी फर्निचर", en: "Wooden furniture", img: IMG.veranda, pos: "80% 60%", note: "जुने पाट, झोपाळा आणि लाकडी खांब, पिढ्यान्‌पिढ्या वापरलेले." },
   { k: "पारंपरिक स्वयंपाकघर", en: "Traditional kitchen", img: IMG.chulha, pos: "center", note: "चूल, पितळेची भांडी आणि माईचा हात." },
   { k: "स्वच्छ झोपण्याची जागा", en: "Clean sleeping area", img: IMG.veranda, pos: "60% 40%", note: "प्रत्येक पाहुण्यासाठी धुतलेल्या चादरी, मच्छरदाणी आणि पंखा." },
   { k: "स्नानगृह", en: "Bathroom", img: IMG.tiledHouse, pos: "20% 60%", note: "स्वच्छ, स्वतंत्र, गरम पाण्यासह. आतून आधुनिक, बाहेरून गावरान." },
-  { k: "सभोवतालची हिरवाई", en: "Surrounding greenery", img: IMG.palmGrove, pos: "center", note: "माड, सुपारी, आंबा, फणस — खिडकी उघडली की बाग." },
+  { k: "सभोवतालची हिरवाई", en: "Surrounding greenery", img: IMG.palmGrove, pos: "center", note: "माड, सुपारी, आंबा, फणस, खिडकी उघडली की बाग." },
 ];
 
 const SAFE = [
@@ -38,7 +38,7 @@ export default function Stay() {
           <LineReveal lines={[<span key="a" className="text-soil/35 line-through decoration-laterite/60">“हॉटेल नाही.</span>, <span key="b" className="text-laterite">घर.”</span>]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.18]" />
           <Reveal delay={0.2}>
             <p className="mt-5 text-lg text-soil/75 max-w-2xl">
-              पारंपरिक जगणं — पण आधुनिक सुरक्षा आणि स्वच्छतेसह. गैरसोयीचं नाही, मनापासून उबदार.
+              पारंपरिक जगणं, पण आधुनिक सुरक्षा आणि स्वच्छतेसह. गैरसोयीचं नाही, मनापासून उबदार.
             </p>
           </Reveal>
         </div>
@@ -95,7 +95,7 @@ export default function Stay() {
             </div>
             <div className="mt-6">
               <Btn variant="dark" onClick={() => { setGalleryFilter("Home"); router.push("/gallery"); }}>
-                घर पाहा →
+                घर पाहा
               </Btn>
             </div>
           </div>

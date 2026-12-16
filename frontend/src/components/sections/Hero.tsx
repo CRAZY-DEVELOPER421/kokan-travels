@@ -33,7 +33,7 @@ export default function Hero() {
           <span className="text-[#f2c58a]">जगायला या.</span>
         </h1>
         <p className="mt-6 text-[1.1rem] leading-relaxed text-cream/90 max-w-xl">
-          तीन दिवस. एक घर. एक गाव. Stay with a local family, eat from the chulha, work the farm and end every day by the sea.
+          तीन दिवस. एक घर. एक गाव. You stay with a village family in Sindhudurg, eat what they cook on the chulha and spend your days on the farm and by the sea.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Btn onClick={() => openBooking()} className="!px-7 !py-3.5">Book a 3-Day Experience</Btn>

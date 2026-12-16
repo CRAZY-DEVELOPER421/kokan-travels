@@ -5,11 +5,11 @@ import Shell from "@/components/Shell";
 import DevTools from "@/components/DevTools";
 
 export const metadata: Metadata = {
-  title: "KokanGhar — कोकण बघायला नाही… जगायला या | 3-Day Authentic Konkan Village Experience",
+  title: "KokanGhar | कोकण बघायला नाही… जगायला या | 3-Day Authentic Konkan Village Experience",
   description:
-    "KokanGhar — तीन दिवस. एक घर. एक गाव. Live real Konkan life for 3 days: tiled-roof homestay, chulha food, farm, fishing village, sea and aaji's stories. कोकण आपलंच आहे.",
+    "KokanGhar. तीन दिवस. एक घर. एक गाव. Live real Konkan life for 3 days: tiled-roof homestay, chulha food, farm, fishing village, sea and aaji's stories. कोकण आपलंच आहे.",
   openGraph: {
-    title: "KokanGhar — कोकण बघायला नाही… जगायला या",
+    title: "KokanGhar | कोकण बघायला नाही… जगायला या",
     description: "Live real Konkan village life for 3 days. कोकण आपलंच आहे.",
     images: ["/images/hero-house.jpg"],
   },

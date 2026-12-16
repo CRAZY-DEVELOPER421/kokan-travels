@@ -83,7 +83,7 @@ export default function Food() {
             <Reveal><Eyebrow light>Seasonal kitchen</Eyebrow></Reveal>
             <LineReveal lines={["आज काय शिजतंय?"]} className="font-mr mt-4 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.3]" />
             <Reveal delay={0.2}>
-              <p className="mt-4 text-sand/80 max-w-md">मेनू कार्ड नाही. ऋतू ठरवतो. माई बाजारात नाही — परसात आणि समुद्रात जाते.</p>
+              <p className="mt-4 text-sand/80 max-w-md">मेनू कार्ड नाही. ऋतू ठरवतो. माई बाजारात नाही, परसात आणि समुद्रात जाते.</p>
               <div className="mt-7 flex gap-2">
                 {SEASONS.map((x, k) => (
                   <button key={x.id} onClick={() => setS(k)} className={`rounded-full px-4 py-2 text-sm font-semibold border transition cursor-pointer ${s === k ? "bg-gold text-soil-deep border-gold" : "border-cream/30 hover:border-cream"}`}>
@@ -105,11 +105,11 @@ export default function Food() {
                   <ul className="mt-4 space-y-2.5">
                     {S.food.map((f) => (
                       <li key={f} className="font-hand text-[1.45rem] md:text-[1.75rem] leading-snug text-cream/95 flex gap-3 border-b border-dashed border-cream/20 pb-2">
-                        <span className="text-gold">✦</span>{f}
+                        <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />{f}
                       </li>
                     ))}
                   </ul>
-                  <p className="font-hand text-sand/70 mt-5">— माईच्या चुलीवरून, ताजं आणि गरम.</p>
+                  <p className="font-hand text-sand/70 mt-5">माईच्या चुलीवरून, ताजं आणि गरम.</p>
                 </motion.div>
               </AnimatePresence>
             </div>

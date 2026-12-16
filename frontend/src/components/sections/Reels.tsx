@@ -24,7 +24,7 @@ export default function Reels() {
           <Reveal><Eyebrow light>Guest content · रील</Eyebrow></Reveal>
           <LineReveal lines={["“तुम्ही आठवणी घेऊन या.", "कथा आम्ही शूट करू.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.4]" />
           <Reveal delay={0.2}>
-            <p className="mt-5 text-sand/80 max-w-md">तुम्ही जगा, आम्ही टिपू. तुमच्या तीन दिवसांची एक सुंदर रील, निवडक फोटो — हवं असेल तर. नको असेल तर फोन खिशातच.</p>
+            <p className="mt-5 text-sand/80 max-w-md">तुम्ही जगा, आम्ही टिपू. तुमच्या तीन दिवसांची एक सुंदर रील, निवडक फोटो, हवं असेल तर. नको असेल तर फोन खिशातच.</p>
             <ul className="mt-6 space-y-2">
               {CONTENT_ADDONS.filter((c) => c.price).map((c) => (
                 <li key={c.id} className="flex items-center justify-between border-b border-cream/15 pb-2">

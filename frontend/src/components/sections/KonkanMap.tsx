@@ -100,7 +100,7 @@ export default function KonkanMap() {
           <LineReveal lines={["“चला… कोकण फिरूया.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.3]" />
           <Reveal delay={0.2}>
             <p className="mt-4 text-lg text-soil/75">
-              <span className="font-mr">Mumbai ते Konkan — आणि मग कोकणाच्या मुळापर्यंत.</span>
+              <span className="font-mr">Mumbai ते Konkan, आणि मग कोकणाच्या मुळापर्यंत.</span>
             </p>
           </Reveal>
         </div>
@@ -331,7 +331,7 @@ export default function KonkanMap() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Btn href="/plan">Explore this place →</Btn>
+                  <Btn href="/plan">Explore this place</Btn>
                   {idx < PLACES.length - 1 && (
                     <Btn variant="outline" onClick={() => setSel(PLACES[idx + 1].id)}>Next stop</Btn>
                   )}

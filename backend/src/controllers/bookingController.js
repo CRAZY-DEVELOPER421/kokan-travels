@@ -14,7 +14,7 @@ export async function createBooking(req, res) {
   if (settings.bookingsOpen === false) throw fail(503, "Bookings are paused right now. Please contact us on WhatsApp.");
   const bookings = await db.get("bookings");
   if (bookings.some((x) => x.id === b.id)) throw fail(409, "Duplicate booking id.");
-  if ((await db.get("blocked")).includes(b.date)) throw fail(409, "This date is fully booked — please pick another.");
+  if ((await db.get("blocked")).includes(b.date)) throw fail(409, "This date is fully booked. Please pick another.");
   const booked = bookings
     .filter((x) => x.date === b.date && x.status !== "Cancelled")
     .reduce((s, x) => s + x.adults + x.children, 0);

@@ -6,10 +6,10 @@ import { IMG } from "@/data/data";
 import { Eyebrow, Reveal } from "@/components/ui/ui";
 
 const ROWS = [
-  { no: "हॉटेलमध्ये राहण्यासाठी नाही.", yes: "गावात राहण्यासाठी या.", img: IMG.tiledHouse, cap: "आपलं घर", text: "A century-old tiled-roof house with a courtyard, a swing on the veranda and a host family that treats you as their own guest." },
-  { no: "फक्त समुद्र पाहण्यासाठी नाही.", yes: "समुद्राशी जोडलेली माणसं भेटण्यासाठी या.", img: IMG.fisherman, cap: "काका, तीन पिढ्यांचे मच्छीमार", text: "Go out with a fishing family, watch the net being mended and understand why the sea decides the day here." },
-  { no: "फक्त जेवायला नाही.", yes: "चुलीवरचं जेवण बनताना पाहण्यासाठी या.", img: IMG.chulha, cap: "चुलीवरची भाकरी", text: "Sit in the kitchen while bhakri is made on the chulha, then eat it hot with fresh solkadhi and fish curry." },
-  { no: "फक्त फोटो काढायला नाही.", yes: "मातीला हात लावण्यासाठी या.", img: IMG.paddyWoman, cap: "पहिली लावणी", text: "Plant paddy, feed the cattle, pick the season’s fruit. Farm work here is a shared morning, not a performance." },
+  { no: "हॉटेलमध्ये राहण्यासाठी नाही.", yes: "गावात राहण्यासाठी या.", img: IMG.tiledHouse, cap: "आपलं घर", text: "A tiled-roof house with a courtyard and a swing on the veranda. The host family lives here and looks after you." },
+  { no: "फक्त समुद्र पाहण्यासाठी नाही.", yes: "समुद्राशी जोडलेली माणसं भेटण्यासाठी या.", img: IMG.fisherman, cap: "काका, तीन पिढ्यांचे मच्छीमार", text: "Go out with a fishing family and watch them mend the nets. The sea decides the day's plan." },
+  { no: "फक्त जेवायला नाही.", yes: "चुलीवरचं जेवण बनताना पाहण्यासाठी या.", img: IMG.chulha, cap: "चुलीवरची भाकरी", text: "Sit in the kitchen while bhakri is made on the chulha. Eat it hot with solkadhi and fish curry." },
+  { no: "फक्त फोटो काढायला नाही.", yes: "मातीला हात लावण्यासाठी या.", img: IMG.paddyWoman, cap: "पहिली लावणी", text: "Plant paddy, feed the cattle and pick whatever fruit is in season. You work alongside the family." },
 ];
 
 export default function WhatIs() {
@@ -19,7 +19,7 @@ export default function WhatIs() {
         <div className="max-w-2xl">
           <Reveal><Eyebrow>About us · आमच्याबद्दल</Eyebrow></Reveal>
           <Reveal delay={0.05}><h2 className="font-mr mt-4 text-[clamp(1.8rem,3.8vw,2.8rem)] leading-[1.3]">KokanGhar म्हणजे काय?</h2></Reveal>
-          <Reveal delay={0.1}><p className="mt-3 text-soil/70 text-lg">ही सहल नाही. हे घरी येणं आहे. चार गोष्टी ज्या आमचा अनुभव वेगळा करतात.</p></Reveal>
+          <Reveal delay={0.1}><p className="mt-3 text-soil/70 text-lg">ही सहल नाही. हे घरी येणं आहे. आमच्या अनुभवाच्या चार गोष्टी.</p></Reveal>
         </div>
 
         <div className="mt-10 grid sm:grid-cols-2 gap-5 lg:gap-6">

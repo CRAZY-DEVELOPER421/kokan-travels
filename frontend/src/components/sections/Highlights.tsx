@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/ui";
 
 const CARDS = [
   { href: "/experiences", img: IMG.paddyFarmer, t: "Experiences", mr: "१४ अनुभव", d: "Farming, fishing, chulha cooking, temples, bhajan and aaji’s stories." },
-  { href: "/itinerary", img: IMG.village, t: "3-Day Itinerary", mr: "तीन दिवस", d: "A relaxed plan from arrival aarti to the farewell on day three." },
+  { href: "/itinerary", img: IMG.village, t: "3-Day Itinerary", mr: "तीन दिवस", d: "What happens on each of the three days, from arrival to farewell." },
   { href: "/stay-food", img: IMG.veranda, t: "Stay & Food", mr: "घर आणि चव", d: "The house, the kitchen and the people who will look after you." },
 ];
 
@@ -16,7 +16,7 @@ export default function Highlights() {
         <div className="max-w-xl">
           <Eyebrow>Explore</Eyebrow>
           <h2 className="font-mr mt-4 text-[clamp(1.8rem,3.8vw,2.8rem)] leading-[1.3]">आधी पाहा, मग ठरवा.</h2>
-          <p className="mt-3 text-soil/70 text-lg">Everything about the trip is on its own page. Start with whatever you are most curious about.</p>
+          <p className="mt-3 text-soil/70 text-lg">Each part of the trip has its own page.</p>
         </div>
         <div className="mt-10 grid md:grid-cols-3 gap-5">
           {CARDS.map((c) => (
@@ -28,7 +28,7 @@ export default function Highlights() {
                 <p className="font-mr text-sm text-laterite">{c.mr}</p>
                 <h3 className="text-xl font-semibold mt-0.5">{c.t}</h3>
                 <p className="mt-2 text-soil/70 leading-relaxed">{c.d}</p>
-                <span className="mt-4 inline-block text-sm font-semibold text-laterite">Read more →</span>
+                <span className="mt-4 inline-block text-sm font-semibold text-laterite">Read more</span>
               </div>
             </Link>
           ))}

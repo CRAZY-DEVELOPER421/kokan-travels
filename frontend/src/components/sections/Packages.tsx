@@ -53,7 +53,7 @@ export default function Packages() {
                       ))}
                     </ul>
                     <div className="mt-7 flex flex-wrap items-center gap-4">
-                      <Btn onClick={() => openBooking({ pkg: p.id })}>{p.cta} →</Btn>
+                      <Btn onClick={() => openBooking({ pkg: p.id })}>{p.cta}</Btn>
                       <p className="text-sm text-cream/80"><span className="font-serif text-2xl text-cream">{inr(p.price)}</span> <span className="opacity-70">/ person · 3 days, 2 nights</span></p>
                     </div>
                   </div>

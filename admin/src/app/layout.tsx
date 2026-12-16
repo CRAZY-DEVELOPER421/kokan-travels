@@ -6,7 +6,7 @@ import Shell from "@/components/admin/Shell";
 import DevTools from "@/components/DevTools";
 
 export const metadata: Metadata = {
-  title: "KokanGhar — Admin",
+  title: "KokanGhar | Admin",
   robots: { index: false, follow: false },
 };
 

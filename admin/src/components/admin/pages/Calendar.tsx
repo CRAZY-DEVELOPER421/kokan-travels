@@ -46,9 +46,9 @@ export default function CalendarPage() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-lg">{cursor.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</h2>
             <div className="flex gap-2">
-              <Button variant="secondary" small onClick={() => setCursor(new Date(y, mo - 1, 1))} >← Prev</Button>
+              <Button variant="secondary" small onClick={() => setCursor(new Date(y, mo - 1, 1))} >Previous</Button>
               <Button variant="secondary" small onClick={() => { setCursor(new Date(today + "T00:00:00")); setSelected(today); }}>Today</Button>
-              <Button variant="secondary" small onClick={() => setCursor(new Date(y, mo + 1, 1))}>Next →</Button>
+              <Button variant="secondary" small onClick={() => setCursor(new Date(y, mo + 1, 1))}>Next</Button>
             </div>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted mb-1">

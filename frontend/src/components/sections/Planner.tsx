@@ -25,13 +25,13 @@ const BUDGETS = [
 ];
 
 const LINES: Record<string, [number, string]> = {
-  Farm: [2, "सकाळी शेतात — हंगामानुसार लावणी, काढणी किंवा बागेतलं काम"],
+  Farm: [2, "सकाळी शेतात, हंगामानुसार लावणी, काढणी किंवा बागेतलं काम"],
   Food: [1, "चुलीवरचं जेवण बनताना पाहा आणि स्वतः भाकरी थापा"],
-  Sea: [2, "संध्याकाळी किनाऱ्यावर — लाटा, वाळू आणि सूर्यास्त"],
-  Fishing: [2, "मासेमारी गावात — जाळं, होडी आणि ताजी मासळी"],
-  Village: [1, "गावात फेरफटका — विहीर, शाळा, बाजार, आणि ओळखी"],
-  Culture: [2, "रात्री भजन किंवा दशावताराची गोष्ट — अंगणात किंवा मंदिरात"],
-  Nature: [2, "रानभेरी — झाडं, पक्षी आणि वनस्पतींच्या गोष्टी"],
+  Sea: [2, "संध्याकाळी किनाऱ्यावर, लाटा, वाळू आणि सूर्यास्त"],
+  Fishing: [2, "मासेमारी गावात, जाळं, होडी आणि ताजी मासळी"],
+  Village: [1, "गावात फेरफटका, विहीर, शाळा, बाजार, आणि ओळखी"],
+  Culture: [2, "रात्री भजन किंवा दशावताराची गोष्ट, अंगणात किंवा मंदिरात"],
+  Nature: [2, "रानभेरी, झाडं, पक्षी आणि वनस्पतींच्या गोष्टी"],
   Spiritual: [1, "संध्याकाळची आरती, मंदिरातली शांतता, घंटेचा आवाज"],
 };
 const WHO_LINE: Record<string, string> = {
@@ -198,7 +198,7 @@ export default function Planner() {
                   {nights > 2 && (
                     <div className="flex gap-3">
                       <span className="font-serif italic text-gold text-xl w-14 shrink-0">+{nights - 2}</span>
-                      <p className="font-mr text-[0.98rem] text-cream/90">आणखी {nights - 2} संथ दिवस — तुम्ही ठरवा काय करायचं. किंवा काहीच नाही.</p>
+                      <p className="font-mr text-[0.98rem] text-cream/90">आणखी {nights - 2} संथ दिवस, तुम्ही ठरवा काय करायचं. किंवा काहीच नाही.</p>
                     </div>
                   )}
                 </div>
@@ -208,7 +208,7 @@ export default function Planner() {
                 <Btn onClick={() => openBooking({ pkg: res.pkg.id, adults: people, food: food === "Vegetarian" ? "veg" : food === "Seafood" ? "seafood" : "nonveg" })}>Plan My Trip</Btn>
                 <Btn variant="ghost" href={wa}>Talk to KokanGhar</Btn>
               </div>
-              <p className="relative mt-4 text-[0.72rem] text-sand/50">Estimate only — final price is confirmed at booking. No hidden charges.</p>
+              <p className="relative mt-4 text-[0.72rem] text-sand/50">Estimate only. The final price is confirmed at booking. No hidden charges.</p>
             </div>
           </div>
         </div>

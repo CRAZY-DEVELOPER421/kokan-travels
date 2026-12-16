@@ -96,7 +96,7 @@ export default function Days() {
           <Reveal className="flex justify-center"><Eyebrow>Your 3 days in Konkan</Eyebrow></Reveal>
           <LineReveal lines={["तुमचे कोकणातले", "तीन दिवस"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.25]" />
           <Reveal delay={0.25}>
-            <p className="mt-5 text-soil/70 max-w-xl mx-auto">घड्याळ नाही, यादी नाही. फक्त तीन दिवस — घरात, गावात आणि समुद्रात.</p>
+            <p className="mt-5 text-soil/70 max-w-xl mx-auto">घड्याळ नाही, यादी नाही. फक्त तीन दिवस, घरात, गावात आणि समुद्रात.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               {DAYS.map((d) => (
                 <a key={d.n} href={`#day-${d.n}`} className="rounded-full border border-soil/25 px-5 py-2 text-sm hover:bg-soil hover:text-cream transition">

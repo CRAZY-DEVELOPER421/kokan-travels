@@ -115,7 +115,7 @@ function Wizard() {
     if (step === 2) {
       if (!d.date) return "कृपया तारीख निवडा. (Please choose a start date.)";
       if (d.date < tomorrow) return "Please choose a future date.";
-      if (blocked) return "This date is fully booked — please pick another.";
+      if (blocked) return "This date is fully booked. Please pick another.";
     }
     if (step === 3 && guests > left) return `Only ${left} spots left on this date. Please reduce guests or change the date.`;
     if (step === 4) {
@@ -261,7 +261,7 @@ function Wizard() {
                   <div className="space-y-3">
                     <Opt on={d.food === "veg"} onClick={() => up("food", "veg")} title="Vegetarian" sub="Bhakri, usal, amti, ghavan, solkadhi, modak" />
                     <Opt on={d.food === "nonveg"} onClick={() => up("food", "nonveg")} title="Non-vegetarian" sub="Chulha chicken, vade-sagoti, eggs + veg dishes" />
-                    <Opt on={d.food === "seafood"} onClick={() => up("food", "seafood")} title="Seafood" sub="Fresh catch — surmai, pomfret, prawns, kolambi" />
+                    <Opt on={d.food === "seafood"} onClick={() => up("food", "seafood")} title="Seafood" sub="Fresh catch: surmai, pomfret, prawns, kolambi" />
                   </div>
                   <label className="block text-sm font-medium mt-6">Allergies or things to avoid<input className="field mt-1.5" value={d.allergies} onChange={(e) => up("allergies", e.target.value)} placeholder="e.g. no peanuts, Jain food" /></label>
                 </div>
@@ -298,7 +298,7 @@ function Wizard() {
                   <p className="text-soil/65 mb-6">Add-ons (all optional)</p>
                   <p className="text-sm font-semibold mb-2">Your Kokan content</p>
                   <div className="space-y-3">
-                    {CONTENT_ADDONS.map((c) => <Opt key={c.id} on={d.content === c.id} onClick={() => up("content", c.id)} title={c.name} sub={<span className="font-mr">{c.mr}</span>} right={c.price ? inr(c.price) : "—"} />)}
+                    {CONTENT_ADDONS.map((c) => <Opt key={c.id} on={d.content === c.id} onClick={() => up("content", c.id)} title={c.name} sub={<span className="font-mr">{c.mr}</span>} right={c.price ? inr(c.price) : "-"} />)}
                   </div>
                   <p className="text-sm font-semibold mt-7 mb-2">Extras</p>
                   <div className="space-y-3">
@@ -345,7 +345,7 @@ function Wizard() {
                       <button key={id} onClick={() => up("method", id)} className={`rounded-md border py-3 font-semibold text-sm cursor-pointer transition ${d.method === id ? "border-laterite bg-laterite/10" : "border-soil/20 bg-white/50"}`}>{l}</button>
                     ))}
                   </div>
-                  <p className="mt-5 text-xs text-soil/60 bg-gold/15 border border-gold/40 rounded p-3">Demo checkout: this build simulates payment — no money is charged. Connect Razorpay / Stripe in the booking API to go live.</p>
+                  <p className="mt-5 text-xs text-soil/60 bg-gold/15 border border-gold/40 rounded p-3">Demo checkout: this build simulates payment, so no money is charged. Connect Razorpay / Stripe in the booking API to go live.</p>
                 </div>
               )}
 
@@ -355,8 +355,8 @@ function Wizard() {
 
               {step < 10 && (
                 <div className="mt-10 flex items-center gap-3">
-                  {step > 1 && <Btn variant="outline" onClick={back} disabled={paying}>← Back</Btn>}
-                  {step < 9 && <Btn onClick={next}>Continue →</Btn>}
+                  {step > 1 && <Btn variant="outline" onClick={back} disabled={paying}>Back</Btn>}
+                  {step < 9 && <Btn onClick={next}>Continue</Btn>}
                   {step === 9 && <Btn onClick={pay} disabled={paying}>{paying ? "Processing…" : `Pay ${inr(payNow)} securely`}</Btn>}
                 </div>
               )}
@@ -371,7 +371,7 @@ function Wizard() {
                   <p className="text-xs tracking-[0.3em] text-gold">{pkg.name}</p>
                   <p className="font-mr text-lg mt-1">{pkg.mr}</p>
                   <div className="mt-4 space-y-1 text-sm text-sand">
-                    <p>{d.date ? fmt(d.date).replace(/, \d{4}$/, "") : "Date: —"}</p>
+                    <p>{d.date ? fmt(d.date).replace(/, \d{4}$/, "") : "Date: not chosen"}</p>
                     <p>{guests} guest{guests > 1 ? "s" : ""}</p>
                   </div>
                   <p className="mt-5 text-xs text-sand/60">Total so far</p>
@@ -402,7 +402,7 @@ function Confirmation({ b }: { b: BookingT }) {
         <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mt-5 text-sm">
           <div><dt className="text-sand/60">Date</dt><dd className="font-semibold">{fmt(b.date)} → {fmt(b.date, 2)}</dd></div>
           <div><dt className="text-sand/60">Guests</dt><dd className="font-semibold">{b.adults} adults{b.children ? `, ${b.children} children` : ""} · {b.pkgName}</dd></div>
-          <div><dt className="text-sand/60">Your stay</dt><dd className="font-semibold">{b.host} — a tiled-roof family home</dd></div>
+          <div><dt className="text-sand/60">Your stay</dt><dd className="font-semibold">{b.host}, a tiled-roof family home</dd></div>
           <div><dt className="text-sand/60">Pickup details</dt><dd className="font-semibold">{pk?.name} · {b.pickupDetail}</dd></div>
           <div><dt className="text-sand/60">Emergency contact</dt><dd className="font-semibold">{EMERGENCY}</dd></div>
           <div><dt className="text-sand/60">Food</dt><dd className="font-semibold capitalize">{b.food === "nonveg" ? "Non-vegetarian" : b.food}</dd></div>

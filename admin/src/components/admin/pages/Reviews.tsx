@@ -13,7 +13,7 @@ export default function Reviews() {
   const { data, save, toast } = useAdmin();
   const { reviews } = data;
   const [edit, setEdit] = useState<Review | null>(null);
-  const avg = reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : "—";
+  const avg = reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : "-";
 
   const commit = async () => {
     if (!edit) return;

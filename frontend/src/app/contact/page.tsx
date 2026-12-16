@@ -4,7 +4,7 @@ import ContactDetails from "@/components/sections/ContactDetails";
 import ContactForm from "@/components/sections/ContactForm";
 import { IMG } from "@/data/data";
 
-export const metadata: Metadata = { title: "Contact — KokanGhar" };
+export const metadata: Metadata = { title: "Contact | KokanGhar" };
 
 export default function Page() {
   return (

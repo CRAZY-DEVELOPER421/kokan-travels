@@ -4,7 +4,7 @@ import Gallery from "@/components/sections/Gallery";
 import Reels from "@/components/sections/Reels";
 import { IMG } from "@/data/data";
 
-export const metadata: Metadata = { title: "Gallery — KokanGhar" };
+export const metadata: Metadata = { title: "Gallery | KokanGhar" };
 
 export default function Page() {
   return (

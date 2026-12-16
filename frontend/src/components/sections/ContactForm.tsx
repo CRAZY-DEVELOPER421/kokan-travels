@@ -25,8 +25,8 @@ export default function ContactForm() {
   if (state === "done")
     return (
       <div className="rounded-md border border-forest/30 bg-forest/5 p-6" role="status">
-        <p className="font-semibold text-lg">धन्यवाद! Your message is with us.</p>
-        <p className="text-soil/75 mt-1">We will call or WhatsApp you soon, usually within a few hours.</p>
+        <p className="font-semibold text-lg">Thank you. We got your message.</p>
+        <p className="text-soil/75 mt-1">We will call or WhatsApp you, usually within a few hours.</p>
         <button onClick={() => setState("idle")} className="mt-4 text-sm underline cursor-pointer">Send another message</button>
       </div>
     );

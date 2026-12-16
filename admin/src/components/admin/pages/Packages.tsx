@@ -21,7 +21,7 @@ export default function Packages() {
       next[p.id] = v;
     }
     const changes = PACKAGES.filter((p) => next[p.id] !== current(p.id, p.price)).map((p) => `${p.name} ${inr(current(p.id, p.price))} → ${inr(next[p.id])}`).join(", ");
-    if (await save("prices", next, { action: "Prices updated", detail: changes })) { toast("Prices saved — live on the website"); setDraft({}); }
+    if (await save("prices", next, { action: "Prices updated", detail: changes })) { toast("Prices saved and live on the website"); setDraft({}); }
   };
 
   return (

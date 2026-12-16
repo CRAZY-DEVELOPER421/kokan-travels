@@ -47,7 +47,7 @@ export default function Hosts() {
               </div>
               <dl className="mt-4 text-sm grid grid-cols-2 gap-y-1">
                 <dt className="text-muted">Rooms</dt><dd>{h.rooms}</dd>
-                <dt className="text-muted">Phone</dt><dd>{h.phone || "—"}</dd>
+                <dt className="text-muted">Phone</dt><dd>{h.phone || "-"}</dd>
               </dl>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Button small variant="secondary" onClick={() => setEdit(h)}>Edit</Button>

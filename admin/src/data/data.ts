@@ -54,7 +54,7 @@ export const EXPERIENCES = [
   { e: "🏡", mr: "कौलारू घर", en: "Tiled-roof home", line: "उंबरठ्यावर पाऊल ठेवलं की घराला तुमचं नाव कळतं.", img: IMG.tiledHouse, pos: "center" },
   { e: "🌾", mr: "शेती", en: "Farming", line: "चिखलात पाय, मनात शांतता.", img: IMG.paddyFarmer, pos: "center" },
   { e: "🌴", mr: "नारळ-सुपारीच्या बागा", en: "Coconut & supari groves", line: "माडांच्या सावलीत दुपार हळूच मोठी होते.", img: IMG.palms, pos: "center" },
-  { e: "🐄", mr: "गाय-बैल", en: "Cows & bullocks", line: "गोठ्यातली सकाळ — दूध, घंटा आणि माया.", img: IMG.oxen, pos: "center" },
+  { e: "🐄", mr: "गाय-बैल", en: "Cows & bullocks", line: "गोठ्यातली सकाळ, दूध, घंटा आणि माया.", img: IMG.oxen, pos: "center" },
   { e: "🎣", mr: "मासेमारी", en: "Fishing", line: "जाळं टाकताना समुद्र काहीतरी सांगतो.", img: IMG.fishingSunset, pos: "center" },
   { e: "🍛", mr: "चुलीवरचं जेवण", en: "Chulha cooking", line: "धुराचा वास आणि भाकरीची ऊब.", img: IMG.chulha, pos: "center" },
   { e: "🌊", mr: "समुद्र", en: "The sea", line: "लाटा रोज तीच गोष्ट नव्याने सांगतात.", img: IMG.sea, pos: "center" },
@@ -82,7 +82,7 @@ export const DAYS: {
     n: "01",
     mr: "घरात या.",
     en: "Come home.",
-    theme: "Warm afternoon → golden evening",
+    theme: "Warm afternoon to golden evening",
     img: IMG.veranda,
     img2: IMG.cookOutdoor,
     items: [
@@ -105,7 +105,7 @@ export const DAYS: {
     n: "02",
     mr: "गाव आणि समुद्रात या.",
     en: "Come to the village & the sea.",
-    theme: "Green → blue → sunset orange → night",
+    theme: "Green fields, blue sea, orange sunset, night",
     img: IMG.paddyRain,
     img2: IMG.sea,
     items: [
@@ -134,7 +134,7 @@ export const DAYS: {
     n: "03",
     mr: "कोकण घेऊन जा.",
     en: "Take Konkan with you.",
-    theme: "Sunrise → quiet farewell",
+    theme: "Sunrise and a quiet farewell",
     img: IMG.village,
     img2: IMG.mango,
     items: [
@@ -200,7 +200,7 @@ export const EXTRA_ADDONS = [
   { id: "extranight", name: "One extra night at the house", price: 2200, pp: true },
 ];
 export const PICKUPS = [
-  { id: "self", name: "Own vehicle", note: "Come directly — we'll share the live location.", price: 0 },
+  { id: "self", name: "Own vehicle", note: "Come directly. We'll share the live location.", price: 0 },
   { id: "station", name: "Station pickup", note: "Kudal / Sindhudurg / Sawantwadi Road station.", price: 1200 },
   { id: "mumbai", name: "Mumbai pickup & drop", note: "Private vehicle from Mumbai (up to 4 guests).", price: 14000 },
 ];
@@ -229,7 +229,7 @@ export const PLACES: Place[] = [
   },
   {
     id: "kudal", name: "Kudal", mr: "कुडाळ", x: 372, y: 318,
-    story: "रेल्वे स्थानकावर उतरताच मातीचा वास येतो. कुडाळ हे कोकणाचं प्रवेशद्वार — इथूनच गाव जवळ येऊ लागतं.",
+    story: "रेल्वे स्थानकावर उतरताच मातीचा वास येतो. कुडाळ हे कोकणाचं प्रवेशद्वार, इथूनच गाव जवळ येऊ लागतं.",
     imgs: [IMG.palmGrove, IMG.oxen],
     exp: ["Station pickup", "Village roads", "Farm visit", "Local market"],
     dist: "~ 460 km from Mumbai", time: "~ 9 hrs by road · ~ 8 hrs by train", step: "प्रवेशद्वार",
@@ -243,14 +243,14 @@ export const PLACES: Place[] = [
   },
   {
     id: "tulas", name: "Tulas", mr: "तुळस", x: 292, y: 566,
-    story: "आमचं गाव. तुळशीच्या अंगणासारखं शांत — कौलारू घर, माडांच्या बागा आणि आजीच्या गोष्टी.",
+    story: "आमचं गाव. तुळशीच्या अंगणासारखं शांत, कौलारू घर, माडांच्या बागा आणि आजीच्या गोष्टी.",
     imgs: [IMG.hero, IMG.veranda],
     exp: ["KokanGhar homestay", "Chulha dinner", "Aaji's stories", "Shekoti night"],
     dist: "~ 8 km from Vengurla", time: "~ 20 min", step: "आपलं घर",
   },
   {
     id: "redi", name: "Redi", mr: "रेडी", x: 188, y: 668,
-    story: "डोंगर आणि समुद्र जिथे एकमेकांशी बोलतात. रेडीचा किनारा आणि गणपतीचं मंदिर — शांत, जुनं आणि मनाला भिडणारं.",
+    story: "डोंगर आणि समुद्र जिथे एकमेकांशी बोलतात. रेडीचा किनारा आणि गणपतीचं मंदिर, शांत, जुनं आणि मनाला भिडणारं.",
     imgs: [IMG.temple, IMG.boatsPalm],
     exp: ["Ganpati temple", "Quiet beach", "Sunset point", "Bhajan evening"],
     dist: "~ 20 km from Tulas", time: "~ 40 min", step: "किनारा आणि देव",
@@ -268,10 +268,10 @@ export const PLACES: Place[] = [
 export const PEOPLE = [
   { id: "aaji", role: "आजी", en: "Aaji", line: "72 वर्षं, गावची गोष्टींची पेटी.", sub: "रात्री अंगणात तिच्या कथा सुरू झाल्या की मोबाईल आपोआप खिशात जातो.", img: IMG.aaji, pos: "center 25%" },
   { id: "kaka", role: "काका", en: "Fisherman", line: "तीन पिढ्यांपासून मासेमारी.", sub: "लाटांचा स्वभाव त्यांना तुमच्या नावाइतका पाठ आहे.", img: IMG.fisherman, pos: "center 30%" },
-  { id: "mai", role: "माई", en: "The cook", line: "चुलीवरचं जेवण अजूनही हातानेच बनवतात.", sub: "मसाला वाटताना ती कधीच प्रमाण मोजत नाही — चव तिच्या बोटांना माहीत आहे.", img: IMG.cookOutdoor, pos: "center" },
+  { id: "mai", role: "माई", en: "The cook", line: "चुलीवरचं जेवण अजूनही हातानेच बनवतात.", sub: "मसाला वाटताना ती कधीच प्रमाण मोजत नाही, चव तिच्या बोटांना माहीत आहे.", img: IMG.cookOutdoor, pos: "center" },
   { id: "dada", role: "दादा", en: "Farmer", line: "माती त्यांच्याशी बोलते.", sub: "पहाटे चार वाजता शेतात असतात. तुम्हाला पहिली पेरणी तेच शिकवतील.", img: IMG.paddyFarmer, pos: "center" },
   { id: "host", role: "यजमान कुटुंब", en: "Host family", line: "घर आमचं, पाहुणे आमचे.", sub: "तीन पिढ्या एका अंगणात. तुम्ही येता तेव्हा आणखी एक पिढी वाढते.", img: IMG.cookStove, pos: "center" },
-  { id: "nava", role: "नावाडी", en: "Boatman", line: "वल्हं हातात, समुद्र ओळखीचा.", sub: "होडी चालवताना फारसं बोलत नाहीत — पण जे बोलतात ते लक्षात राहतं.", img: IMG.boatsPalm, pos: "center" },
+  { id: "nava", role: "नावाडी", en: "Boatman", line: "वल्हं हातात, समुद्र ओळखीचा.", sub: "होडी चालवताना फारसं बोलत नाहीत, पण जे बोलतात ते लक्षात राहतं.", img: IMG.boatsPalm, pos: "center" },
   { id: "kala", role: "कलाकार", en: "Local artist", line: "दशावतारातला राजा, दिवसा चित्रकार.", sub: "रंगवलेल्या मुखवट्यांमागे रात्रीच्या खेळाची हजार वर्षांची परंपरा आहे.", img: IMG.night, pos: "20% 50%" },
 ];
 
@@ -308,13 +308,13 @@ export const SEASONS = [
     id: "monsoon", e: "🌧️", name: "MONSOON", mr: "पावसाळा", img: IMG.paddyRain, bg: "#1f3a2b", fg: "#f1ead7",
     line: "सगळं कोकण हिरवं गार. डोंगरातून पाणी वाहतं, आणि घराच्या ओसरीवर चहा.",
     pts: ["Green Konkan", "Paddy planting", "Rain on tiled roof", "Streams & waterfalls", "Hot bhajji & chai"],
-    food: ["गरमागरम कांदा भजी", "आळूवडी", "रानभाज्या — टाकळा, कुर्डू", "तांदळाची भाकरी + पिठलं", "आलं-वेलचीचा चहा"],
+    food: ["गरमागरम कांदा भजी", "आळूवडी", "रानभाज्या (टाकळा, कुर्डू)", "तांदळाची भाकरी + पिठलं", "आलं-वेलचीचा चहा"],
   },
   {
     id: "winter", e: "🌴", name: "WINTER", mr: "हिवाळा", img: IMG.village, bg: "#274454", fg: "#f1ead7",
     line: "निरभ्र आकाश, सकाळचं धुकं आणि किनाऱ्यावरच्या सोनेरी संध्याकाळी.",
     pts: ["Clear skies", "Village walks", "Fishing", "Beach evenings", "Bonfire nights"],
-    food: ["ताजी मासळी — सुरमई, पापलेट", "वालाचं बिरडं", "नाचणीची भाकरी", "तांदळाची उकड", "गरम सोलकढी"],
+    food: ["ताजी मासळी (सुरमई, पापलेट)", "वालाचं बिरडं", "नाचणीची भाकरी", "तांदळाची उकड", "गरम सोलकढी"],
   },
   {
     id: "summer", e: "🥭", name: "SUMMER", mr: "उन्हाळा", img: IMG.mango, bg: "#8f3520", fg: "#fbf1de",

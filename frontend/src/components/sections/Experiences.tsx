@@ -26,7 +26,7 @@ export default function Experiences() {
             <LineReveal lines={["चौदा गोष्टी,", "ज्या फोटोत मावत नाहीत."]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
           </div>
           <Reveal className="lg:col-span-4" delay={0.2}>
-            <p className="text-soil/70 max-w-sm lg:ml-auto">प्रत्येक अनुभवावर बोट ठेवा (किंवा तिथे थांबा) — आणि कोकण थोडंसं बोलायला लागेल.</p>
+            <p className="text-soil/70 max-w-sm lg:ml-auto">प्रत्येक अनुभवावर बोट ठेवा (किंवा तिथे थांबा), आणि कोकण थोडंसं बोलायला लागेल.</p>
           </Reveal>
         </div>
 

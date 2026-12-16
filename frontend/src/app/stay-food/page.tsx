@@ -5,7 +5,7 @@ import People from "@/components/sections/People";
 import Stay from "@/components/sections/Stay";
 import { IMG } from "@/data/data";
 
-export const metadata: Metadata = { title: "Stay & Food — KokanGhar" };
+export const metadata: Metadata = { title: "Stay & Food | KokanGhar" };
 
 export default function Page() {
   return (

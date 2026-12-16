@@ -103,7 +103,7 @@ function Login() {
         </label>
         {bad && <p role="alert" className="text-red-700 text-sm mt-2">Incorrect password. Please try again.</p>}
         <Button type="submit" className="w-full mt-5" disabled={busy || !pw}>{busy ? "Signing in…" : "Sign in"}</Button>
-        <a href={SITE_URL} className="block text-sm text-muted hover:text-ink mt-5">← Back to website</a>
+        <a href={SITE_URL} className="block text-sm text-muted hover:text-ink mt-5">Back to website</a>
       </form>
     </div>
   );

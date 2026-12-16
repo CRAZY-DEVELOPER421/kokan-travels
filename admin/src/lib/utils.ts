@@ -1,7 +1,7 @@
 export const todayISO = () => new Date().toISOString().slice(0, 10);
 
 export const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) => {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
   return isNaN(+d) ? iso : d.toLocaleDateString("en-IN", opts);
 };

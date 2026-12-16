@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Eyebrow } from "@/components/ui/ui";
 
 const STEPS = [
-  ["1", "Choose your trip", "Pick Family, Couple, Friends or Solo and a start date. Prices are per person and shown upfront, with no hidden charges."],
-  ["2", "We confirm with the host", "We check the date with the host family and confirm your booking on WhatsApp, usually the same day."],
-  ["3", "Arrive and live", "Come by your own vehicle or ask for a station pickup. Your host family welcomes you with aarti and kokum sharbat."],
+  ["1", "Choose your trip", "Pick Family, Couple, Friends or Solo, and a start date. The price per person is shown before you pay."],
+  ["2", "We confirm the date", "We check the date with the host family and confirm your booking on WhatsApp, usually the same day."],
+  ["3", "Arrive", "Come in your own vehicle or ask for a station pickup. The family welcomes you with aarti and kokum sharbat."],
 ];
 
 export default function HowItWorks() {
@@ -14,9 +14,9 @@ export default function HowItWorks() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
             <Eyebrow>How it works</Eyebrow>
-            <h2 className="font-mr mt-4 text-[clamp(1.8rem,3.8vw,2.8rem)] leading-[1.3]">बुकिंग सोपी. अनुभव खास.</h2>
+            <h2 className="font-mr mt-4 text-[clamp(1.8rem,3.8vw,2.8rem)] leading-[1.3]">बुकिंग कशी करायची</h2>
           </div>
-          <Link href="/itinerary" className="text-sm font-semibold text-laterite underline underline-offset-4">See the full 3-day itinerary →</Link>
+          <Link href="/itinerary" className="text-sm font-semibold text-laterite underline underline-offset-4">See the full 3-day itinerary</Link>
         </div>
         <ol className="mt-10 grid md:grid-cols-3 gap-5">
           {STEPS.map(([n, t, d]) => (

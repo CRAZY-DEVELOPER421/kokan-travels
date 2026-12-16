@@ -1,0 +1,122 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { PACKAGES, type Pkg } from "@/data/data";
+import { api } from "@/lib/api";
+
+/* ------------------------------------------------------------------
+   The website no longer keeps bookings in localStorage. Everything now
+   comes from / goes to the backend API (port 5000), which the admin
+   panel (port 3001) also uses. The helper names are the same as before
+   so the components behave exactly as in the original build.
+------------------------------------------------------------------- */
+export type Booking = {
+  id: string;
+  createdAt: string;
+  pkg: string;
+  pkgName: string;
+  date: string;
+  adults: number;
+  children: number;
+  name: string;
+  phone: string;
+  email: string;
+  food: string;
+  allergies: string;
+  pickup: string;
+  pickupDetail: string;
+  content: string;
+  extras: string[];
+  total: number;
+  paid: number;
+  payMethod: string;
+  paymentStatus: "Pending" | "Deposit paid" | "Paid in full" | "Refunded";
+  status: "Confirmed" | "Completed" | "Cancelled";
+  host?: string;
+};
+
+export type Host = { id: string; name: string; place: string; rooms: number; phone: string; active: boolean };
+
+type Availability = {
+  blocked: string[];
+  counts: Record<string, number>;
+  prices: Record<string, number>;
+  host: Host | null;
+  maxGuestsPerDay?: number;
+};
+
+let avail: Availability = { blocked: [], counts: {}, prices: {}, host: null };
+
+export async function refreshAvailability() {
+  try {
+    avail = await api<Availability>("/availability");
+    window.dispatchEvent(new Event("kg-avail"));
+  } catch {
+    /* backend offline: site keeps working with defaults */
+  }
+}
+
+export const getBlocked = () => avail.blocked;
+export const getPrices = () => avail.prices;
+export const getHosts = (): Host[] => (avail.host ? [avail.host] : []);
+export const dayBookedCount = (date: string) => avail.counts[date] ?? 0;
+export const MAX_GUESTS_PER_DAY = 14;
+
+export async function addBooking(b: Booking) {
+  await api<Booking>("/bookings", { method: "POST", body: JSON.stringify(b) });
+  await refreshAvailability();
+}
+
+export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+export function usePackages(): Pkg[] {
+  const [prices, setPrices] = useState(getPrices());
+  useEffect(() => {
+    const h = () => setPrices(getPrices());
+    window.addEventListener("kg-avail", h);
+    return () => window.removeEventListener("kg-avail", h);
+  }, []);
+  return PACKAGES.map((p) => ({ ...p, price: prices[p.id] ?? p.price }));
+}
+
+/* ------------------------------------------------------------------ */
+export type BookingInit = { pkg?: string; content?: string; adults?: number; food?: string; note?: string } | undefined;
+
+type Ctx = {
+  bookingOpen: boolean;
+  bookingInit: BookingInit;
+  openBooking: (init?: BookingInit) => void;
+  closeBooking: () => void;
+  galleryFilter: string;
+  setGalleryFilter: (f: string) => void;
+};
+
+const StoreCtx = createContext<Ctx>(null as unknown as Ctx);
+export const useStore = () => useContext(StoreCtx);
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [bookingOpen, setOpen] = useState(false);
+  const [bookingInit, setInit] = useState<BookingInit>();
+  const [galleryFilter, setGalleryFilter] = useState("All");
+
+  useEffect(() => {
+    refreshAvailability();
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = bookingOpen ? "hidden" : "";
+  }, [bookingOpen]);
+
+  const openBooking = useCallback((init?: BookingInit) => {
+    refreshAvailability();
+    setInit(init);
+    setOpen(true);
+  }, []);
+  const closeBooking = useCallback(() => setOpen(false), []);
+
+  return (
+    <StoreCtx.Provider value={{ bookingOpen, bookingInit, openBooking, closeBooking, galleryFilter, setGalleryFilter }}>
+      {children}
+    </StoreCtx.Provider>
+  );
+}

@@ -1,0 +1,12 @@
+{
+  "name": "kokanghar",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix frontend install && npm --prefix admin install && npm --prefix backend install",
+    "dev": "concurrently -n backend,frontend,admin -c yellow,green,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\" \"npm --prefix admin run dev\"",
+    "build": "npm --prefix frontend run build && npm --prefix admin run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

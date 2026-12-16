@@ -29,19 +29,19 @@ export default function Packages() {
                 onMouseEnter={() => setAct(i)}
                 onFocus={() => setAct(i)}
                 tabIndex={0}
-                className={`group relative overflow-hidden rounded-md transition-[flex] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] min-h-[470px] lg:min-h-0 ${on ? "lg:flex-[3.4]" : "lg:flex-[1]"} flex-1`}
+                className={`group relative overflow-hidden rounded-md transition-[flex] duration-500 ease-out [contain:layout_paint] min-h-[470px] lg:min-h-0 ${on ? "lg:flex-[3.4]" : "lg:flex-[1]"} flex-1`}
               >
-                <img src={p.img} alt={p.name} loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1600ms] ${on ? "scale-105" : "scale-100"}`} />
+                <img src={p.img} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
-                <div className="absolute inset-0 mix-blend-multiply opacity-40" style={{ background: p.accent }} />
+                <div className="absolute inset-0 opacity-25" style={{ background: p.accent }} />
 
                 {/* collapsed label (desktop) */}
-                <div className={`hidden lg:flex absolute inset-0 flex-col items-center justify-end pb-8 transition-opacity duration-500 ${on ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+                <div className={`hidden lg:flex absolute inset-0 flex-col items-center justify-end pb-8 transition-opacity duration-300 ${on ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
                   <span className="font-mr text-3xl [writing-mode:vertical-rl] rotate-180 tracking-wider">{p.tag}</span>
                   <span className="mt-4 text-xs tracking-[0.35em] [writing-mode:vertical-rl] rotate-180 text-gold">{p.name}</span>
                 </div>
 
-                <div className={`absolute inset-x-0 bottom-0 p-6 md:p-9 transition-all duration-700 ${on ? "lg:opacity-100 lg:translate-y-0" : "lg:opacity-0 lg:translate-y-6 lg:pointer-events-none"}`}>
+                <div className={`absolute inset-x-0 bottom-0 p-6 md:p-9 transition-[opacity,transform] duration-300 ${on ? "lg:opacity-100 lg:translate-y-0" : "lg:opacity-0 lg:translate-y-6 lg:pointer-events-none"}`}>
                   <div className="lg:w-[min(560px,90%)]">
                     <p className="text-gold tracking-[0.4em] text-xs font-semibold">{p.name}</p>
                     <h3 className="font-mr text-[clamp(1.7rem,3.2vw,2.8rem)] leading-[1.4] mt-2">{p.mr}</h3>

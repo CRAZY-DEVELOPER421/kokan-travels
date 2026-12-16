@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import Shell from "@/components/Shell";
+import DevTools from "@/components/DevTools";
 
 export const metadata: Metadata = {
   title: "KokanGhar — कोकण बघायला नाही… जगायला या | 3-Day Authentic Konkan Village Experience",
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body suppressHydrationWarning>
         <Shell>{children}</Shell>
+        <DevTools />
       </body>
     </html>
   );

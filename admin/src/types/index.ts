@@ -1,3 +1,6 @@
+export type PaymentStatus = "Pending" | "Deposit paid" | "Paid in full" | "Refunded";
+export type BookingStatus = "Confirmed" | "Completed" | "Cancelled";
+
 export type Booking = {
   id: string;
   createdAt: string;
@@ -18,12 +21,23 @@ export type Booking = {
   total: number;
   paid: number;
   payMethod: string;
-  paymentStatus: "Pending" | "Deposit paid" | "Paid in full" | "Refunded";
-  status: "Confirmed" | "Completed" | "Cancelled";
+  paymentStatus: PaymentStatus;
+  status: BookingStatus;
   host?: string;
+  notes?: string;
 };
 
 export type Host = { id: string; name: string; place: string; rooms: number; phone: string; active: boolean };
+export type GalleryItem = { id: string; url: string; caption: string; category: string; visible: boolean };
+export type Review = { id: string; name: string; place: string; rating: number; text: string; approved: boolean; at: string };
+export type Message = { id: string; at: string; name: string; phone: string; message: string; status: "New" | "Replied" | "Closed" };
+export type Activity = { id: string; at: string; action: string; detail: string };
+export type Settings = {
+  businessName: string; phone: string; whatsapp: string; email: string; address: string;
+  maxGuestsPerDay: number; depositPercent: number; bookingsOpen: boolean;
+};
 
-export const MAX_GUESTS_PER_DAY = 14;
+export const GALLERY_CATEGORIES = ["Home", "Food", "Farm", "Sea", "People", "Culture", "Guests"];
 export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+export const guestsOf = (b: Booking) => b.adults + b.children;
+export const balanceOf = (b: Booking) => (b.status === "Cancelled" ? 0 : Math.max(0, b.total - b.paid));

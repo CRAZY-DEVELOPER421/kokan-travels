@@ -3,6 +3,7 @@ import { requireAdmin } from "../middleware/auth.js";
 import { login } from "../controllers/authController.js";
 import { getAvailability } from "../controllers/availabilityController.js";
 import { createBooking, listBookings, replaceBookings } from "../controllers/bookingController.js";
+import { addActivity, createInquiry, getData, listActivity, publicReviews, putData } from "../controllers/adminDataController.js";
 import { blocked, hosts, prices } from "../controllers/settingsController.js";
 
 const r = Router();
@@ -13,6 +14,8 @@ r.get("/health", (_req, res) => res.json({ ok: true }));
 // public (website)
 r.get("/availability", wrap(getAvailability));
 r.post("/bookings", wrap(createBooking));
+r.post("/inquiries", wrap(createInquiry));
+r.get("/reviews", wrap(publicReviews));
 
 // admin panel
 r.post("/admin/login", login);
@@ -24,5 +27,9 @@ r.get("/admin/prices", requireAdmin, wrap(prices.get));
 r.put("/admin/prices", requireAdmin, wrap(prices.put));
 r.get("/admin/hosts", requireAdmin, wrap(hosts.get));
 r.put("/admin/hosts", requireAdmin, wrap(hosts.put));
+r.get("/admin/activity", requireAdmin, wrap(listActivity));
+r.post("/admin/activity", requireAdmin, wrap(addActivity));
+r.get("/admin/data/:key", requireAdmin, wrap(getData));
+r.put("/admin/data/:key", requireAdmin, wrap(putData));
 
 export default r;

@@ -1,5 +1,1 @@
-import Admin from "@/components/admin/Admin";
-
-export default function Page() {
-  return <Admin />;
-}
+export { default } from "@/components/admin/pages/Dashboard";

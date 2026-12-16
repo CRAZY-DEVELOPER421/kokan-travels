@@ -12,6 +12,11 @@ export const SEED = {
   bookings: [],
   blocked: [],
   prices: {},
+  gallery: [],
+  reviews: [],
+  messages: [],
+  activity: [],
+  settings: { businessName: "KokanGhar", phone: "", whatsapp: "", email: "", address: "Konkan, Maharashtra", maxGuestsPerDay: 14, depositPercent: 30, bookingsOpen: true },
   hosts: [
     { id: "h1", name: "सावंत कुटुंब", place: "Tulas", rooms: 3, phone: "+91 98XXXXXX01", active: true },
     { id: "h2", name: "परब कुटुंब", place: "Vengurla", rooms: 2, phone: "+91 98XXXXXX02", active: true },

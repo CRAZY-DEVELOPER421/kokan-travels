@@ -14,6 +14,7 @@ export const SEED = {
   blocked: [],
   prices: {},
   gallery: GALLERY_SEED,
+  images: {},
   reviews: [],
   messages: [],
   activity: [],

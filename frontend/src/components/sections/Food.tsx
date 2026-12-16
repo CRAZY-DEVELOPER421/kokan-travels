@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { IMG, SEASONS } from "@/data/data";
@@ -60,7 +62,7 @@ export default function Food() {
               className={`group relative overflow-hidden rounded-md ${t.cls}`}
               style={{ background: t.bg }}
             >
-              {t.img && <img src={t.img} alt={t.en} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" style={{ objectPosition: t.pos }} />}
+              {t.img && <img src={img(t.img)} alt={t.en} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" style={{ objectPosition: t.pos }} />}
               {t.img && <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />}
               {!t.img && (
                 <div className="absolute inset-0 grid place-items-center transition-transform duration-700 group-hover:scale-110">

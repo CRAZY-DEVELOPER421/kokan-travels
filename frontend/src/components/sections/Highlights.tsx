@@ -1,3 +1,4 @@
+import { img } from "@/data/data";
 import Link from "next/link";
 import { IMG } from "@/data/data";
 import { Eyebrow } from "@/components/ui/ui";
@@ -21,7 +22,7 @@ export default function Highlights() {
           {CARDS.map((c) => (
             <Link key={c.href} href={c.href} className="group block overflow-hidden rounded-md bg-white border border-soil/10 hover:border-soil/30 transition-colors">
               <div className="aspect-[4/3] overflow-hidden">
-                <img src={c.img} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={img(c.img)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <div className="p-5">
                 <p className="font-mr text-sm text-laterite">{c.mr}</p>

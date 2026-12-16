@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { motion } from "framer-motion";
 import { CONTENT_ADDONS, IMG } from "@/data/data";
 import { inr, useStore } from "@/context/store";
@@ -47,7 +49,7 @@ export default function Reels() {
                 transition={{ duration: 1.1, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative w-1/4 max-w-[190px] aspect-[9/16] rounded-[20px] overflow-hidden border-[3px] border-cream/20 bg-black shadow-2xl"
               >
-                <img src={r.img} alt={r.cap} loading="lazy" className="absolute inset-0 h-full w-full object-cover animate-kenburns group-hover:[animation-duration:10s]" style={{ objectPosition: r.pos }} />
+                <img src={img(r.img)} alt={r.cap} loading="lazy" className="absolute inset-0 h-full w-full object-cover animate-kenburns group-hover:[animation-duration:10s]" style={{ objectPosition: r.pos }} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
                 <span className="absolute top-2.5 right-2.5 text-[0.6rem] bg-black/50 rounded-full px-2 py-0.5">{r.t}</span>
                 <div className="absolute inset-0 grid place-items-center">

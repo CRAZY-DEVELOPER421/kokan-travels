@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import gsap from "gsap";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -306,7 +308,7 @@ export default function KonkanMap() {
                 <div className="mt-5 grid grid-cols-2 gap-2.5">
                   {place.imgs.map((im, k) => (
                     <div key={k} className="aspect-[4/3] overflow-hidden rounded-md">
-                      <img src={im} alt={`${place.name} ${k + 1}`} loading="lazy" className="h-full w-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
+                      <img src={img(im)} alt={`${place.name} ${k + 1}`} loading="lazy" className="h-full w-full object-cover hover:scale-110 transition-transform duration-[1200ms]" />
                     </div>
                   ))}
                 </div>

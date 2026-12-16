@@ -16,6 +16,7 @@ const ICON: Record<string, string> = {
   guests: "M16 11a4 4 0 10-8 0 4 4 0 008 0zM4 20a8 8 0 0116 0",
   packages: "M12 3l9 5-9 5-9-5 9-5zm-9 9l9 5 9-5M3 16l9 5 9-5",
   hosts: "M3 11l9-7 9 7v9H3v-9zm7 9v-6h4v6",
+  images: "M3 5h18v14H3V5zm3 11l4-5 3 3 2-2 4 4M8 9h.01",
   gallery: "M4 5h16v14H4V5zm0 11l5-5 4 4 3-3 4 4M9 9.5h.01",
   messages: "M4 5h16v11H8l-4 4V5z",
   reviews: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z",
@@ -45,6 +46,7 @@ const GROUPS: { title: string; items: { href: string; label: string; icon: strin
     title: "Website",
     items: [
       { href: "/gallery", label: "Gallery", icon: "gallery" },
+      { href: "/images", label: "Site images", icon: "images" },
       { href: "/messages", label: "Messages", icon: "messages", badge: "msg" },
       { href: "/reviews", label: "Reviews", icon: "reviews", badge: "rev" },
     ],

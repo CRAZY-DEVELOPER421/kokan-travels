@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { useRef } from "react";
 import { PEOPLE } from "@/data/data";
 import { Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
@@ -27,7 +29,7 @@ export default function People() {
         {PEOPLE.map((p, i) => (
           <article key={p.id} className="group snap-start shrink-0 w-[78vw] sm:w-[320px]" style={{ marginTop: i % 2 ? 40 : 0 }}>
             <div className="aspect-[4/5] overflow-hidden rounded-md relative bg-soil">
-              <img src={p.img} alt={`${p.role} — ${p.en}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" style={{ objectPosition: p.pos }} />
+              <img src={img(p.img)} alt={`${p.role} — ${p.en}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" style={{ objectPosition: p.pos }} />
               <div className="absolute inset-0 bg-gradient-to-t from-soil-deep/70 to-transparent" />
               <span className="absolute top-4 left-4 text-[0.68rem] tracking-[0.25em] uppercase text-cream/90 bg-soil/60 px-2.5 py-1 rounded-full">{p.en}</span>
               <h3 className="absolute bottom-4 left-5 font-mr text-4xl text-cream">{p.role}</h3>

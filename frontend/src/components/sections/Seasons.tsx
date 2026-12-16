@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { SEASONS } from "@/data/data";
@@ -47,7 +49,7 @@ export default function Seasons() {
         <div className="mt-10 grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden rounded-md shadow-2xl">
             <AnimatePresence mode="sync">
-              <motion.img key={S.id} src={S.img} alt={S.name} initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0 h-full w-full object-cover" />
+              <motion.img key={S.id} src={img(S.img)} alt={S.name} initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0 h-full w-full object-cover" />
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
             <p className="absolute bottom-4 left-5 font-serif italic text-3xl text-cream">{S.name}</p>

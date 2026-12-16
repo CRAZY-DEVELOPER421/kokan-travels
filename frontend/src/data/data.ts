@@ -43,6 +43,19 @@ export const IMG = {
   cookParatha: px(11011089),
 };
 
+/* ---- Image overrides: the admin panel can replace any IMG slot (stored in the database) ---- */
+let overrides: Record<string, string> = {};
+export const setImageOverrides = (o: unknown) => {
+  overrides = o && typeof o === "object" ? (o as Record<string, string>) : {};
+};
+const SLOT_BY_URL = new Map(Object.entries(IMG).map(([slot, url]) => [url, slot]));
+/** Resolve a built-in image URL to the admin-chosen replacement, if any. */
+export const img = (url: string) => {
+  const slot = SLOT_BY_URL.get(url);
+  const v = slot ? overrides[slot] : undefined;
+  return typeof v === "string" && v ? v : url;
+};
+
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "Experiences", href: "/experiences" },

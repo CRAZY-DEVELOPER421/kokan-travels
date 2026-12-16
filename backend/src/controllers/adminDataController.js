@@ -6,6 +6,7 @@ const fail = (status, message) => Object.assign(new Error(message), { status });
 // Collections the admin panel may read / replace as a whole.
 const SHAPES = {
   gallery: Array.isArray,
+  images: (v) => v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every((x) => typeof x === "string"),
   reviews: Array.isArray,
   messages: Array.isArray,
   settings: (v) => v && typeof v === "object" && !Array.isArray(v),
@@ -52,4 +53,9 @@ export async function publicReviews(_req, res) {
 // Public: gallery photos marked visible.
 export async function publicGallery(_req, res) {
   res.json((await db.get("gallery")).filter((g) => g.visible !== false));
+}
+
+// Public: site image overrides (slot -> url). Empty object means "use the built-in defaults".
+export async function publicImages(_req, res) {
+  res.json((await db.get("images")) ?? {});
 }

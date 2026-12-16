@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { DAYS } from "@/data/data";
@@ -42,10 +44,10 @@ function DayBlock({ i }: { i: number }) {
             </Reveal>
             <Reveal delay={0.3} className="mt-8 relative hidden sm:block">
               <div className="aspect-[4/3] overflow-hidden rounded-sm shadow-[0_30px_60px_-25px_rgba(0,0,0,.6)]">
-                <motion.img src={d.img} alt={d.en} loading="lazy" className="h-[115%] w-full object-cover" style={{ y: imgY }} />
+                <motion.img src={img(d.img)} alt={d.en} loading="lazy" className="h-[115%] w-full object-cover" style={{ y: imgY }} />
               </div>
               <div className="absolute -bottom-6 -right-4 w-[42%] aspect-square overflow-hidden border-4 border-paper ">
-                <img src={d.img2} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={img(d.img2)} alt="" loading="lazy" className="h-full w-full object-cover" />
               </div>
             </Reveal>
           </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef, useState } from "react";
 import { IMG } from "@/data/data";
@@ -24,7 +26,7 @@ function Layer({ i, p }: { i: number; p: MotionValue<number> }) {
   const y = useTransform(p, [c - 0.25, c + 0.25], ["3%", "-3%"]);
   return (
     <motion.div className="absolute inset-0" style={{ opacity }}>
-      <motion.img src={STAGES[i].img} alt={STAGES[i].en} className="h-full w-full object-cover" style={{ scale, y, objectPosition: STAGES[i].pos }} />
+      <motion.img src={img(STAGES[i].img)} alt={STAGES[i].en} className="h-full w-full object-cover" style={{ scale, y, objectPosition: STAGES[i].pos }} />
     </motion.div>
   );
 }

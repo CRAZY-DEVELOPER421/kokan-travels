@@ -17,7 +17,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#3a2216" };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+async function loadImages(): Promise<Record<string, string>> {
+  try {
+    const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+    const res = await fetch(`${base}/api/images`, { cache: "no-store" });
+    return res.ok ? await res.json() : {};
+  } catch {
+    return {};
+  }
+}
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const images = await loadImages();
   return (
     <html lang="mr">
       <head>
@@ -29,7 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body suppressHydrationWarning>
-        <Shell>{children}</Shell>
+        <Shell images={images}>{children}</Shell>
         <DevTools />
       </body>
     </html>

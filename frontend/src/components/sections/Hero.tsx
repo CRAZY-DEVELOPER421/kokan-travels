@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import Link from "next/link";
 import { IMG } from "@/data/data";
 import { useStore } from "@/context/store";
@@ -16,7 +18,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative isolate min-h-[min(100svh,860px)] flex flex-col bg-soil-deep text-cream">
       <img
-        src={IMG.hero}
+        src={img(IMG.hero)}
         alt="Traditional Konkan tiled-roof house in the morning with tulsi vrindavan and chai"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         fetchPriority="high"

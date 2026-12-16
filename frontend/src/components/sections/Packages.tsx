@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { useState } from "react";
 import { inr, useStore, usePackages } from "@/context/store";
 import { Btn, Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
@@ -31,7 +33,7 @@ export default function Packages() {
                 tabIndex={0}
                 className={`group relative overflow-hidden rounded-md transition-[flex] duration-500 ease-out [contain:layout_paint] min-h-[470px] lg:min-h-0 ${on ? "lg:flex-[3.4]" : "lg:flex-[1]"} flex-1`}
               >
-                <img src={p.img} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={img(p.img)} alt={p.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
                 <div className="absolute inset-0 opacity-25" style={{ background: p.accent }} />
 

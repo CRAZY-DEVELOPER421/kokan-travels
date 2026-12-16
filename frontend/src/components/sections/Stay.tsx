@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -46,7 +48,7 @@ export default function Stay() {
             <AnimatePresence mode="sync">
               <motion.img
                 key={i}
-                src={p.img}
+                src={img(p.img)}
                 alt={p.en}
                 initial={{ opacity: 0, scale: 1.12 }}
                 animate={{ opacity: 1, scale: 1 }}

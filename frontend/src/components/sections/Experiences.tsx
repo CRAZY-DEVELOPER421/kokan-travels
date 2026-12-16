@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { motion } from "framer-motion";
 import { EXPERIENCES } from "@/data/data";
 import { Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
@@ -40,7 +42,7 @@ export default function Experiences() {
               tabIndex={0}
             >
               <img
-                src={x.img}
+                src={img(x.img)}
                 alt={x.en}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110 group-focus:scale-110"

@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { IMG } from "@/data/data";
 import { useStore } from "@/context/store";
 import { Btn } from "@/components/ui/ui";
@@ -9,7 +11,7 @@ export default function FinalCTA() {
   const { openBooking } = useStore();
   return (
     <section className="relative isolate overflow-hidden bg-soil-deep text-cream text-center">
-      <img src={IMG.night} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <img src={img(IMG.night)} alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 bg-soil-deep/75" />
       <div className="mx-auto max-w-3xl px-6 py-20 md:py-28">
         <p className="font-mr text-sand text-lg">“किती दिवसांपासून फक्त सुट्टीची वाट पाहताय?”</p>

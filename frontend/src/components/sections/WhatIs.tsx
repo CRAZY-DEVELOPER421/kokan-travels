@@ -1,5 +1,7 @@
 "use client";
 
+import { img } from "@/data/data";
+
 import { IMG } from "@/data/data";
 import { Eyebrow, Reveal } from "@/components/ui/ui";
 
@@ -25,7 +27,7 @@ export default function WhatIs() {
             <Reveal key={r.cap} delay={(i % 2) * 0.08}>
               <article className="h-full flex flex-col overflow-hidden rounded-md bg-white border border-soil/10">
                 <div className="aspect-[16/10] overflow-hidden">
-                  <img src={r.img} alt={r.cap} loading="lazy" className="h-full w-full object-cover" />
+                  <img src={img(r.img)} alt={r.cap} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
                   <p className="font-mr text-soil/45 line-through decoration-laterite/50 text-[0.95rem]">{r.no}</p>

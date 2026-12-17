@@ -80,6 +80,7 @@ function Logo() {
 function Login() {
   const { login } = useAdmin();
   const [pw, setPw] = useState("");
+  const [showPw, setShowPw] = useState(false);
   const [bad, setBad] = useState(false);
   const [busy, setBusy] = useState(false);
   return (
@@ -99,7 +100,16 @@ function Login() {
         <p className="text-muted text-sm mt-1">Enter the admin password to manage KokanGhar.</p>
         <label className="block mt-5">
           <span className="block text-sm font-semibold mb-1">Password</span>
-          <input type="password" autoFocus autoComplete="current-password" className="field" value={pw} onChange={(e) => { setPw(e.target.value); setBad(false); }} />
+          <div className="relative">
+            <input type={showPw ? "text" : "password"} autoFocus autoComplete="current-password" className="field pr-12" value={pw} onChange={(e) => { setPw(e.target.value); setBad(false); }} />
+            <button type="button" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"} className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 grid place-items-center rounded-md text-muted hover:text-ink cursor-pointer">
+              {showPw ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A10.7 10.7 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              )}
+            </button>
+          </div>
         </label>
         {bad && <p role="alert" className="text-red-700 text-sm mt-2">Incorrect password. Please try again.</p>}
         <Button type="submit" className="w-full mt-5" disabled={busy || !pw}>{busy ? "Signing in…" : "Sign in"}</Button>

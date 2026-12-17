@@ -1,11 +1,13 @@
 import crypto from "node:crypto";
 import { db } from "../services/db.js";
+import { validatePricing } from "../services/pricing.js";
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
 // Collections the admin panel may read / replace as a whole.
 const SHAPES = {
   gallery: Array.isArray,
+  pricing: (v) => validatePricing(v) === "",
   images: (v) => v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every((x) => typeof x === "string"),
   reviews: Array.isArray,
   messages: Array.isArray,
@@ -19,7 +21,7 @@ const key = (req) => {
 export const getData = async (req, res) => res.json(await db.get(key(req)));
 export async function putData(req, res) {
   const k = key(req);
-  if (!SHAPES[k](req.body)) throw fail(400, "Invalid data for " + k + ".");
+  if (!SHAPES[k](req.body)) throw fail(400, k === "pricing" ? validatePricing(req.body) : "Invalid data for " + k + ".");
   res.json(await db.set(k, req.body));
 }
 

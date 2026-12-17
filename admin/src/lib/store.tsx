@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { api, clearToken, getToken, setToken } from "@/lib/api";
-import type { Activity, Booking, GalleryItem, Host, Message, Review, Settings } from "@/types";
+import type { Activity, Booking, GalleryItem, Host, Message, Pricing, Review, Settings } from "@/types";
 
 type Toast = { id: number; text: string; kind: "ok" | "err" };
 
@@ -13,6 +13,7 @@ type Data = {
   hosts: Host[];
   gallery: GalleryItem[];
   images: Record<string, string>;
+  pricing: Pricing;
   reviews: Review[];
   messages: Message[];
   settings: Settings;
@@ -20,14 +21,14 @@ type Data = {
 };
 
 const EMPTY: Data = {
-  bookings: [], blocked: [], prices: {}, hosts: [], gallery: [], images: {}, reviews: [], messages: [], activity: [],
+  bookings: [], blocked: [], prices: {}, hosts: [], gallery: [], images: {}, pricing: { packages: {}, groups: [] }, reviews: [], messages: [], activity: [],
   settings: { businessName: "KokanGhar", phone: "", whatsapp: "", email: "", address: "", maxGuestsPerDay: 14, depositPercent: 30, bookingsOpen: true },
 };
 
 // which endpoint stores which key
 const PATH: Record<keyof Omit<Data, "activity">, string> = {
   bookings: "/admin/bookings", blocked: "/admin/blocked", prices: "/admin/prices", hosts: "/admin/hosts",
-  gallery: "/admin/data/gallery", images: "/admin/data/images", reviews: "/admin/data/reviews", messages: "/admin/data/messages", settings: "/admin/data/settings",
+  gallery: "/admin/data/gallery", images: "/admin/data/images", pricing: "/admin/data/pricing", reviews: "/admin/data/reviews", messages: "/admin/data/messages", settings: "/admin/data/settings",
 };
 
 type Ctx = {
@@ -71,12 +72,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const reload = useCallback(async () => {
     setLoading(true);
     try {
-      const [bookings, blocked, prices, hosts, gallery, images, reviews, messages, settings, activity] = await Promise.all([
+      const [bookings, blocked, prices, hosts, gallery, images, pricing, reviews, messages, settings, activity] = await Promise.all([
         api<Booking[]>(PATH.bookings), api<string[]>(PATH.blocked), api<Record<string, number>>(PATH.prices),
-        api<Host[]>(PATH.hosts), api<GalleryItem[]>(PATH.gallery), api<Record<string, string>>(PATH.images), api<Review[]>(PATH.reviews),
+        api<Host[]>(PATH.hosts), api<GalleryItem[]>(PATH.gallery), api<Record<string, string>>(PATH.images), api<Pricing>(PATH.pricing), api<Review[]>(PATH.reviews),
         api<Message[]>(PATH.messages), api<Settings>(PATH.settings), api<Activity[]>("/admin/activity"),
       ]);
-      setData({ bookings, blocked, prices, hosts, gallery, images, reviews, messages, settings: { ...EMPTY.settings, ...settings }, activity });
+      setData({ bookings, blocked, prices, hosts, gallery, images, pricing, reviews, messages, settings: { ...EMPTY.settings, ...settings }, activity });
       setAuthed(true);
     } catch (e) {
       if ((e as { status?: number }).status === 401) logout();

@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { MongoClient } from "mongodb";
 import { env } from "../config/env.js";
+import { DEFAULT_PRICING } from "./pricingDefaults.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FILE = path.resolve(__dirname, "../data/db.json");
@@ -15,6 +16,7 @@ export const SEED = {
   prices: {},
   gallery: GALLERY_SEED,
   images: {},
+  pricing: DEFAULT_PRICING,
   reviews: [],
   messages: [],
   activity: [],

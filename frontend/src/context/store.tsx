@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { GALLERY, PACKAGES, setWaNumber, type Pkg } from "@/data/data";
 import { api } from "@/lib/api";
+import { EMPTY_PRICING, type Pricing } from "@/lib/pricing";
 
 /* ------------------------------------------------------------------
    The website no longer keeps bookings in localStorage. Everything now
@@ -18,6 +19,7 @@ export type Booking = {
   date: string;
   adults: number;
   children: number;
+  seniors?: number;
   name: string;
   phone: string;
   email: string;
@@ -49,6 +51,7 @@ type Availability = {
   maxGuestsPerDay?: number;
   bookingsOpen?: boolean;
   contact?: Contact;
+  pricing?: Pricing;
 };
 
 let avail: Availability = { blocked: [], counts: {}, prices: {}, host: null };
@@ -63,6 +66,8 @@ export async function refreshAvailability() {
   }
 }
 
+export const getPricing = (): Pricing => avail.pricing ?? EMPTY_PRICING;
+export const maxGuests = () => avail.maxGuestsPerDay ?? 14;
 export const getContact = (): Contact => avail.contact ?? {};
 export const bookingsOpen = () => avail.bookingsOpen !== false;
 export const getBlocked = () => avail.blocked;
@@ -88,8 +93,19 @@ export function usePackages(): Pkg[] {
   return PACKAGES.map((p) => ({ ...p, price: prices[p.id] ?? p.price }));
 }
 
+/** Live pricing (per-age rates and group packages) managed in the admin panel. */
+export function usePricing(): Pricing {
+  const [pricing, setPricing] = useState<Pricing>(getPricing());
+  useEffect(() => {
+    const h = () => setPricing(getPricing());
+    window.addEventListener("kg-avail", h);
+    return () => window.removeEventListener("kg-avail", h);
+  }, []);
+  return pricing;
+}
+
 /* ------------------------------------------------------------------ */
-export type BookingInit = { pkg?: string; content?: string; adults?: number; food?: string; note?: string } | undefined;
+export type BookingInit = { pkg?: string; content?: string; adults?: number; seniors?: number; children?: number; food?: string; note?: string } | undefined;
 
 type Ctx = {
   bookingOpen: boolean;

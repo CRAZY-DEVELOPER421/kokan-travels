@@ -4,12 +4,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CONTENT_ADDONS, DAYS, EMERGENCY, EXTRA_ADDONS, IMG, PICKUPS, waLink } from "@/data/data";
 import {
-  addBooking, dayBookedCount, getBlocked, getHosts, inr, MAX_GUESTS_PER_DAY, useStore, usePackages, type Booking as BookingT,
+  addBooking, dayBookedCount, getBlocked, getHosts, inr, maxGuests, useStore, usePackages, usePricing, type Booking as BookingT,
 } from "@/context/store";
+import { AGE, nextGroup, quote } from "@/lib/pricing";
 import { Btn, Logo } from "@/components/ui/ui";
 
 type Draft = {
-  pkg: string; date: string; adults: number; children: number;
+  pkg: string; date: string; adults: number; seniors: number; children: number;
   name: string; phone: string; email: string; notes: string;
   food: string; allergies: string;
   pickup: string; station: string; arrival: string; address: string;
@@ -54,13 +55,14 @@ const Stepper = ({ v, set, min, max }: { v: number; set: (n: number) => void; mi
 function Wizard() {
   const { closeBooking, bookingInit } = useStore();
   const pkgs = usePackages();
+  const pricing = usePricing();
   const [step, setStep] = useState(1);
   const [err, setErr] = useState("");
   const [paying, setPaying] = useState(false);
   const [done, setDone] = useState<BookingT | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const [d, setD] = useState<Draft>({
-    pkg: bookingInit?.pkg ?? "family", date: "", adults: bookingInit?.adults ?? 2, children: 0,
+    pkg: bookingInit?.pkg ?? "family", date: "", adults: bookingInit?.adults ?? 2, seniors: bookingInit?.seniors ?? 0, children: bookingInit?.children ?? 0,
     name: "", phone: "", email: "", notes: "",
     food: bookingInit?.food ?? "veg", allergies: "",
     pickup: "self", station: "Kudal", arrival: "", address: "",
@@ -70,11 +72,16 @@ function Wizard() {
   const up = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((x) => ({ ...x, [k]: v }));
 
   const pkg = pkgs.find((p) => p.id === d.pkg) ?? pkgs[0];
-  const guests = d.adults + d.children;
+  const guests = d.adults + d.seniors + d.children;
+  const q = useMemo(() => quote(d.pkg, { adults: d.adults, seniors: d.seniors, children: d.children }, pricing), [d.pkg, d.adults, d.seniors, d.children, pricing]);
   const calc = useMemo(() => {
     const lines: [string, number][] = [];
-    lines.push([`${pkg.name} · ${d.adults} adult${d.adults > 1 ? "s" : ""}`, pkg.price * d.adults]);
-    if (d.children) lines.push([`${d.children} child${d.children > 1 ? "ren" : ""} (50%)`, pkg.price * 0.5 * d.children]);
+    if (q.group) {
+      lines.push([`${q.group.name} group package (${pkg.name})`, q.group.price]);
+      if (!q.group.childrenFree && d.children) lines.push([`${d.children} child${d.children > 1 ? "ren" : ""}`, q.total - q.group.price]);
+    } else {
+      q.lines.forEach((l) => lines.push([`${pkg.name}: ${l.n} ${l.n > 1 || l.key === "adult" ? l.label.toLowerCase() : l.label.toLowerCase().replace(/s$/, "")} at ${inr(l.rate)}`, l.amount]));
+    }
     const pk = PICKUPS.find((p) => p.id === d.pickup)!;
     const veh = Math.ceil(guests / 4);
     if (pk.price) lines.push([`${pk.name} × ${veh} vehicle${veh > 1 ? "s" : ""}`, pk.price * veh]);
@@ -87,11 +94,11 @@ function Wizard() {
     const total = lines.reduce((s, l) => s + l[1], 0);
     const deposit = Math.round((total * 0.3) / 10) * 10;
     return { lines, total, deposit };
-  }, [d, pkg, guests]);
+  }, [d, pkg, guests, q]);
   const payNow = d.payOpt === "full" ? calc.total : calc.deposit;
 
   const blocked = d.date ? getBlocked().includes(d.date) : false;
-  const left = d.date ? MAX_GUESTS_PER_DAY - dayBookedCount(d.date) : MAX_GUESTS_PER_DAY;
+  const left = d.date ? maxGuests() - dayBookedCount(d.date) : maxGuests();
 
   const suggestions = useMemo(() => {
     const out: { date: string; left: number }[] = [];
@@ -103,7 +110,7 @@ function Wizard() {
       x.setDate(t.getDate() + i);
       if (x.getDay() === 5 || x.getDay() === 6) {
         const s = iso(x);
-        if (!bl.includes(s)) out.push({ date: s, left: MAX_GUESTS_PER_DAY - dayBookedCount(s) });
+        if (!bl.includes(s)) out.push({ date: s, left: maxGuests() - dayBookedCount(s) });
       }
     }
     return out;
@@ -151,7 +158,7 @@ function Wizard() {
       const id = `KG-${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
       const b: BookingT = {
         id, createdAt: now.toISOString(), pkg: pkg.id, pkgName: pkg.name, date: d.date,
-        adults: d.adults, children: d.children, name: d.name, phone: d.phone, email: d.email,
+        adults: d.adults, seniors: d.seniors, children: d.children, name: d.name, phone: d.phone, email: d.email,
         food: d.food, allergies: d.allergies, pickup: d.pickup,
         pickupDetail: d.pickup === "station" ? `${d.station} station · ${d.arrival}` : d.pickup === "mumbai" ? d.address : "Own vehicle",
         content: d.content, extras: d.extras, total: calc.total, paid: payNow, payMethod: d.method,
@@ -229,10 +236,32 @@ function Wizard() {
               {step === 3 && (
                 <div>
                   <h2 className="font-mr text-[clamp(1.9rem,4vw,2.8rem)]">किती जण?</h2>
-                  <p className="text-soil/65 mb-8">Number of guests</p>
-                  <div className="space-y-8">
-                    <div><p className="font-semibold mb-2">Adults</p><Stepper v={d.adults} set={(n) => up("adults", n)} min={1} max={12} /></div>
-                    <div><p className="font-semibold mb-1">Children <span className="font-normal text-soil/60">(under 12 · 50%)</span></p><Stepper v={d.children} set={(n) => up("children", n)} min={0} max={6} /></div>
+                  <p className="text-soil/65 mb-8">Everyone is priced by age, so please add each guest to the right group.</p>
+                  <div className="space-y-5">
+                    {(["adult", "senior", "child"] as const).map((k) => {
+                      const field = k === "adult" ? "adults" : k === "senior" ? "seniors" : "children";
+                      const rate = pricing.packages[d.pkg]?.[k] ?? 0;
+                      return (
+                        <div key={k} className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-soil/15 bg-white/60 p-4">
+                          <div>
+                            <p className="font-semibold">{AGE[k].label} <span className="font-normal text-soil/60">({AGE[k].range})</span></p>
+                            <p className="text-sm text-soil/65">{inr(rate)} per person</p>
+                          </div>
+                          <Stepper v={d[field]} set={(n) => up(field, n)} min={k === "adult" ? 1 : 0} max={k === "adult" ? 14 : 10} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-6 rounded-md bg-soil-deep text-cream p-5 text-sm">
+                    <p className="flex justify-between text-base"><span>{guests} guest{guests > 1 ? "s" : ""}</span><b>{inr(q.total)}</b></p>
+                    {q.group ? (
+                      <p className="mt-2 text-sand">{q.group.name} group package applied. {q.group.childrenFree ? "Children below 14 are free. " : ""}You save {inr(q.saved)}.</p>
+                    ) : (
+                      (() => {
+                        const g = nextGroup(d.pkg, d.adults + d.seniors, pricing);
+                        return g ? <p className="mt-2 text-sand">Tip: the {g.name} group package is {inr(g.price)} for up to {g.size} guests{g.childrenFree ? ", with children below 14 free" : ""}.</p> : null;
+                      })()
+                    )}
                   </div>
                 </div>
               )}
@@ -317,7 +346,7 @@ function Wizard() {
                   <div className="bg-white/60 border border-soil/15 rounded-md p-6">
                     <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm mb-5">
                       <dt className="text-soil/55">Dates</dt><dd>{fmt(d.date)} → {fmt(d.date, 2)}</dd>
-                      <dt className="text-soil/55">Guests</dt><dd>{d.adults} adults{d.children ? `, ${d.children} children` : ""}</dd>
+                      <dt className="text-soil/55">Guests</dt><dd>{d.adults} adults{d.seniors ? `, ${d.seniors} seniors` : ""}{d.children ? `, ${d.children} children` : ""}</dd>
                       <dt className="text-soil/55">Lead guest</dt><dd>{d.name} · {d.phone}</dd>
                       <dt className="text-soil/55">Food</dt><dd className="capitalize">{d.food === "nonveg" ? "Non-vegetarian" : d.food}{d.allergies ? ` · ${d.allergies}` : ""}</dd>
                       <dt className="text-soil/55">Pickup</dt><dd>{PICKUPS.find((p) => p.id === d.pickup)?.name}</dd>
@@ -401,7 +430,7 @@ function Confirmation({ b }: { b: BookingT }) {
         </div>
         <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mt-5 text-sm">
           <div><dt className="text-sand/60">Date</dt><dd className="font-semibold">{fmt(b.date)} → {fmt(b.date, 2)}</dd></div>
-          <div><dt className="text-sand/60">Guests</dt><dd className="font-semibold">{b.adults} adults{b.children ? `, ${b.children} children` : ""} · {b.pkgName}</dd></div>
+          <div><dt className="text-sand/60">Guests</dt><dd className="font-semibold">{b.adults} adults{b.seniors ? `, ${b.seniors} seniors` : ""}{b.children ? `, ${b.children} children` : ""} · {b.pkgName}</dd></div>
           <div><dt className="text-sand/60">Your stay</dt><dd className="font-semibold">{b.host}, a tiled-roof family home</dd></div>
           <div><dt className="text-sand/60">Pickup details</dt><dd className="font-semibold">{pk?.name} · {b.pickupDetail}</dd></div>
           <div><dt className="text-sand/60">Emergency contact</dt><dd className="font-semibold">{EMERGENCY}</dd></div>

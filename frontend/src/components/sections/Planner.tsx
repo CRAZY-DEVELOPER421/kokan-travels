@@ -2,27 +2,43 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { waLink } from "@/data/data";
-import { inr, useStore, usePackages } from "@/context/store";
-import { Btn, Eyebrow, LineReveal, Reveal } from "@/components/ui/ui";
+import { inr, useStore, usePackages, usePricing } from "@/context/store";
+import { AGE, nextGroup, quote } from "@/lib/pricing";
+import { Btn } from "@/components/ui/ui";
 
+/* ---------- options ---------- */
 const WHO = [
-  { id: "family", l: "Family", e: "👨‍👩‍👧" },
-  { id: "couple", l: "Couple", e: "💑" },
-  { id: "friends", l: "Friends", e: "🧑‍🤝‍🧑" },
-  { id: "solo", l: "Solo", e: "🧍" },
+  { id: "family", l: "Family", d: "Children and elders, a safe and slow pace" },
+  { id: "couple", l: "Couple", d: "Quiet evenings, sunsets and privacy" },
+  { id: "friends", l: "Friends", d: "Fire, food, music and the sea" },
+  { id: "solo", l: "Solo", d: "Time to yourself, with company if you want it" },
 ];
-const INTERESTS = ["Farm", "Food", "Sea", "Fishing", "Village", "Culture", "Nature", "Spiritual"];
-const FOODS = ["Vegetarian", "Non-vegetarian", "Seafood"];
+const INTERESTS: { id: string; d: string }[] = [
+  { id: "Farm", d: "Paddy, orchards and cattle" },
+  { id: "Food", d: "Cooking on the chulha" },
+  { id: "Sea", d: "Beach and boat rides" },
+  { id: "Fishing", d: "Nets and the fishing village" },
+  { id: "Village", d: "Walks, wells, the market" },
+  { id: "Culture", d: "Bhajan and Dashavatar" },
+  { id: "Nature", d: "Forest walks and birds" },
+  { id: "Spiritual", d: "Temples and evening aarti" },
+];
+const FOODS = [
+  { id: "Vegetarian", d: "Fully vegetarian kitchen" },
+  { id: "Non-vegetarian", d: "Chicken and mutton curries" },
+  { id: "Seafood", d: "Fresh catch, the Konkan way" },
+];
 const TRAVEL = [
-  { id: "own", l: "Own vehicle" },
-  { id: "train", l: "Train" },
-  { id: "pickup", l: "Pickup required" },
+  { id: "own", l: "Own vehicle", d: "We share the live location" },
+  { id: "train", l: "Train", d: "Station pickup from Kudal or Sawantwadi" },
+  { id: "pickup", l: "Pickup required", d: "Private vehicle, door to door" },
 ];
 const BUDGETS = [
-  { id: "a", l: "Simple · up to ₹6,000 pp", max: 6000 },
-  { id: "b", l: "Comfortable · ₹6,000–9,000 pp", max: 9000 },
-  { id: "c", l: "Generous · ₹9,000+ pp", max: 99999 },
+  { id: "a", l: "Simple", d: "Up to ₹6,000 per person", max: 6000 },
+  { id: "b", l: "Comfortable", d: "₹6,000 to ₹9,000 per person", max: 9000 },
+  { id: "c", l: "Generous", d: "Above ₹9,000 per person", max: 99999 },
 ];
+const STEPS = ["Travellers", "Experiences", "Food and travel", "Dates and budget"];
 
 const LINES: Record<string, [number, string]> = {
   Farm: [2, "सकाळी शेतात, हंगामानुसार लावणी, काढणी किंवा बागेतलं काम"],
@@ -41,31 +57,59 @@ const WHO_LINE: Record<string, string> = {
   solo: "ओसरीवर पुस्तक, कुणी नसताना चहा, आणि आजीशी निवांत गप्पा",
 };
 
-function Q({ n, title, children }: { n: number; title: string; children: ReactNode }) {
-  return (
-    <div className="py-6 border-b border-soil/10 last:border-0">
-      <p className="text-sm font-semibold tracking-wide mb-3"><span className="font-serif italic text-laterite text-xl mr-2">{n}.</span>{title}</p>
-      {children}
-    </div>
-  );
-}
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
+/* ---------- small building blocks ---------- */
+const Tick = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+);
+
+function Option({ on, onClick, title, desc, multi }: { on: boolean; onClick: () => void; title: string; desc?: string; multi?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full border px-4 py-2 text-[0.92rem] font-medium transition cursor-pointer ${on ? "bg-soil text-cream border-soil" : "border-soil/25 bg-white/40 hover:border-soil"}`}
+      role={multi ? "checkbox" : "radio"}
+      aria-checked={on}
+      className={`group relative w-full text-left rounded-lg border p-4 transition-colors cursor-pointer ${
+        on ? "border-laterite bg-laterite/[0.06] ring-1 ring-laterite" : "border-soil/15 bg-white hover:border-soil/40"
+      }`}
     >
-      {children}
+      <span className={`absolute right-3 top-3 grid h-5 w-5 place-items-center border ${multi ? "rounded" : "rounded-full"} transition-colors ${on ? "bg-laterite border-laterite text-white" : "border-soil/25 text-transparent"}`}>
+        <Tick />
+      </span>
+      <span className="block font-semibold pr-7">{title}</span>
+      {desc && <span className="block text-sm text-soil/60 mt-0.5 leading-snug pr-4">{desc}</span>}
     </button>
+  );
+}
+
+function Heading({ title, hint }: { title: string; hint?: string }) {
+  return (
+    <div className="mb-5">
+      <h3 className="font-mr text-[1.5rem] leading-[1.35]">{title}</h3>
+      {hint && <p className="text-soil/60 text-sm mt-1">{hint}</p>}
+    </div>
   );
 }
 
 export default function Planner() {
   const pkgs = usePackages();
+  const pricing = usePricing();
   const { openBooking } = useStore();
+  const [step, setStep] = useState(0);
   const [who, setWho] = useState("family");
-  const [people, setPeople] = useState(4);
+  const [adults, setAdults] = useState(2);
+  const [seniors, setSeniors] = useState(0);
+  const [kids, setKids] = useState(2);
+  const [couples, setCouples] = useState(1);
+  const isCouple = who === "couple";
+  const isFriends = who === "friends";
+  const [men, setMen] = useState(2);
+  const [women, setWomen] = useState(2);
+  // In couple mode the guest mix is derived from the number of couples (2 adults each).
+  const eA = isCouple ? couples * 2 : isFriends ? men + women : adults;
+  const eS = isCouple || isFriends ? 0 : seniors;
+  const eK = isCouple || isFriends ? 0 : kids;
+  const people = adults + seniors + kids;
   const [ints, setInts] = useState<string[]>(["Farm", "Food", "Sea"]);
   const [food, setFood] = useState("Seafood");
   const [travel, setTravel] = useState("train");
@@ -77,7 +121,8 @@ export default function Planner() {
     const pkg = pkgs.find((p) => p.id === who) ?? pkgs[0];
     const factor = 1 + (nights - 2) * 0.45;
     const vehicles = Math.ceil(people / 4);
-    let t = pkg.price * people * factor;
+    const q = quote(pkg.id, { adults: eA, seniors: eS, children: eK }, pricing);
+    let t = q.total * factor;
     t += Math.max(0, ints.length - 3) * 250 * people;
     t += food === "Seafood" ? 300 * people : food === "Non-vegetarian" ? 150 * people : 0;
     t += travel === "train" ? 1200 * vehicles : travel === "pickup" ? 3500 * vehicles : 0;
@@ -85,133 +130,238 @@ export default function Planner() {
     const b = BUDGETS.find((x) => x.id === budget)!;
     const fits = pp <= b.max;
     const days: string[][] = [[], [], []];
-    days[0].push("आगमन · आरती · कोकम सरबत · गावरान जेवण · चुलीवरचं रात्रीचं जेवण");
-    days[1].push("सकाळचा चहा · घावन नाश्ता · अंगणात आजीच्या गोष्टी · शेकोटी");
-    days[2].push("सूर्योदय · चहा · विहिरीचा अनुभव · निरोप आणि थोडं कोकण सोबत");
+    days[0].push("आगमन, आरती, कोकम सरबत, गावरान जेवण, चुलीवरचं रात्रीचं जेवण");
+    days[1].push("सकाळचा चहा, घावन नाश्ता, अंगणात आजीच्या गोष्टी, शेकोटी");
+    days[2].push("सूर्योदय, चहा, विहिरीचा अनुभव, निरोप आणि थोडं कोकण सोबत");
     ints.forEach((i) => days[LINES[i][0] - 1].push(LINES[i][1]));
     days[who === "friends" || who === "couple" ? 1 : 0].push(WHO_LINE[who]);
-    return { pkg, total: t, pp, fits, days, factor };
-  }, [pkgs, who, people, ints, food, travel, nights, budget]);
+    return { pkg, total: t, pp, fits, days, q };
+  }, [pkgs, pricing, who, eA, eS, eK, people, ints, food, travel, nights, budget]);
 
   const toggle = (i: string) => setInts((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
 
   const wa = waLink(
     `नमस्कार KokanGhar! मला कोकण प्लॅन करायचंय.\n` +
-      `• With: ${who} (${people} people)\n• Experiences: ${ints.join(", ") || "-"}\n• Food: ${food}\n• Travel: ${TRAVEL.find((t) => t.id === travel)?.l}\n` +
-      `• Date: ${date || "flexible"} · ${nights} nights\n• Budget: ${BUDGETS.find((b) => b.id === budget)?.l}\n• Estimate: ${inr(res.total)}`
+      `• With: ${who} (${isFriends ? `${men} men, ${women} women` : isCouple ? `${couples} couple${couples > 1 ? "s" : ""}` : `${adults} adults, ${seniors} seniors, ${kids} children`})\n• Experiences: ${ints.join(", ") || "-"}\n• Food: ${food}\n• Travel: ${TRAVEL.find((t) => t.id === travel)?.l}\n` +
+      `• Date: ${date || "flexible"}, ${nights} nights\n• Budget: ${BUDGETS.find((b) => b.id === budget)?.l}\n• Estimate: ${inr(res.total)}`
   );
-
   const today = new Date().toISOString().slice(0, 10);
+  const last = step === STEPS.length - 1;
 
-  return (
-    <section id="planner" className="relative paper py-24 md:py-32">
-      <div className="mx-auto max-w-[1300px] px-5 lg:px-10">
-        <div className="max-w-3xl">
-          <Reveal><Eyebrow>Trip Planner · प्लॅनर</Eyebrow></Reveal>
-          <LineReveal lines={["“तुमचं कोकण,", "आम्ही प्लॅन करतो.”"]} className="font-mr mt-5 text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.28]" />
-        </div>
-
-        <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-7">
-            <Q n={1} title="Who are you travelling with?">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                {WHO.map((w) => (
-                  <button
-                    key={w.id}
-                    onClick={() => setWho(w.id)}
-                    className={`rounded-md border p-4 text-center transition cursor-pointer ${who === w.id ? "border-laterite bg-laterite/10 shadow-inner" : "border-soil/20 bg-white/40 hover:border-soil/60"}`}
-                  >
-                    <span className="block mt-1 font-semibold text-sm">{w.l}</span>
-                  </button>
-                ))}
-              </div>
-            </Q>
-            <Q n={2} title="How many people?">
-              <div className="flex items-center gap-4">
-                <button className="h-11 w-11 rounded-full border border-soil/30 text-xl cursor-pointer hover:bg-soil hover:text-cream" onClick={() => setPeople(Math.max(1, people - 1))}>−</button>
-                <span className="font-serif text-4xl w-12 text-center">{people}</span>
-                <button className="h-11 w-11 rounded-full border border-soil/30 text-xl cursor-pointer hover:bg-soil hover:text-cream" onClick={() => setPeople(Math.min(14, people + 1))}>+</button>
-              </div>
-            </Q>
-            <Q n={3} title="Which experiences do you want?  (pick as many as you like)">
-              <div className="flex flex-wrap gap-2">
-                {INTERESTS.map((i) => <Chip key={i} on={ints.includes(i)} onClick={() => toggle(i)}>{i}</Chip>)}
-              </div>
-            </Q>
-            <Q n={4} title="Food preference">
-              <div className="flex flex-wrap gap-2">{FOODS.map((f) => <Chip key={f} on={food === f} onClick={() => setFood(f)}>{f}</Chip>)}</div>
-            </Q>
-            <Q n={5} title="Travel mode">
-              <div className="flex flex-wrap gap-2">{TRAVEL.map((t) => <Chip key={t.id} on={travel === t.id} onClick={() => setTravel(t.id)}>{t.l}</Chip>)}</div>
-            </Q>
-            <Q n={6} title="Dates & number of nights">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <label className="block text-sm">Arrival date
-                  <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="field mt-1.5" />
-                </label>
-                <label className="block text-sm">Nights
-                  <select value={nights} onChange={(e) => setNights(+e.target.value)} className="field mt-1.5">
-                    {[2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} nights {n === 2 ? "(the classic 3 days)" : ""}</option>)}
-                  </select>
-                </label>
-              </div>
-            </Q>
-            <Q n={7} title="Budget range (per person)">
-              <div className="flex flex-wrap gap-2">{BUDGETS.map((b) => <Chip key={b.id} on={budget === b.id} onClick={() => setBudget(b.id)}>{b.l}</Chip>)}</div>
-            </Q>
+  const steps: ReactNode[] = [
+    <div key="0">
+      <Heading title="तुम्ही कोणासोबत येताय?" hint="Who is travelling with you?" />
+      <div className="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Who is travelling">
+        {WHO.map((w) => <Option key={w.id} on={who === w.id} onClick={() => setWho(w.id)} title={w.l} desc={w.d} />)}
+      </div>
+      {isFriends ? (() => {
+        const rate = pricing.packages.friends?.adult ?? 0;
+        return (
+          <div className="mt-7">
+            <p className="font-semibold">How many friends?</p>
+            <p className="text-sm text-soil/60 mb-3">Tell us how many men and women are coming so we can plan rooms. Up to 14 guests per start date.</p>
+            <div className="space-y-3">
+              {([["Men", men, setMen, 0], ["Women", women, setWomen, 0]] as const).map(([l, v, set, min]) => (
+                <div key={l} className="flex items-center justify-between gap-4 rounded-lg border border-soil/15 bg-white p-4">
+                  <div>
+                    <p className="font-semibold">{l}</p>
+                    <p className="text-sm text-soil/60">{inr(rate)} per person</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <button aria-label={`Fewer ${l.toLowerCase()}`} className="h-10 w-10 rounded-md border border-soil/25 text-xl cursor-pointer hover:bg-soil hover:text-cream transition-colors" onClick={() => set(Math.max(min, v - 1))}>−</button>
+                    <span className="w-10 text-center font-serif text-3xl" aria-live="polite">{v}</span>
+                    <button aria-label={`More ${l.toLowerCase()}`} className="h-10 w-10 rounded-md border border-soil/25 text-xl cursor-pointer hover:bg-soil hover:text-cream transition-colors" onClick={() => set(Math.min(14 - (men + women - v), v + 1))}>+</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {men + women < 1 && <p className="mt-2 text-sm text-red-700">Add at least one person.</p>}
           </div>
-
-          {/* RESULT */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="bg-soil-deep text-cream p-7 md:p-9 rounded-sm shadow-[0_30px_60px_-25px_rgba(36,20,12,.8)] relative overflow-hidden">
-              <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-laterite/30 blur-3xl" />
-              <p className="relative text-xs tracking-[0.35em] text-gold font-semibold">YOUR KOKANGHAR EXPERIENCE</p>
-
-              <div className="relative mt-5">
-                <p className="text-sm text-sand/70">Recommended package</p>
-                <p className="font-serif text-4xl">{res.pkg.name} <span className="font-mr text-2xl text-sand">· {res.pkg.tag}</span></p>
-                <p className="font-mr text-sand/90 mt-1">{res.pkg.mr}</p>
+        );
+      })() : isCouple ? (() => {
+        const one = pricing.groups.find((g) => g.pkg === "couple" && g.size === 2);
+        const per = one ? one.price : 2 * (pricing.packages.couple?.adult ?? 0);
+        const cap = Math.floor(14 / 2);
+        return (
+          <div className="mt-7">
+            <p className="font-semibold">How many couples?</p>
+            <p className="text-sm text-soil/60 mb-3">Priced per couple. Children below 14 are not part of the couple price. Up to {cap} couples per start date.</p>
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-soil/15 bg-white p-4">
+              <div>
+                <p className="font-semibold">Couples <span className="font-normal text-soil/55">({couples * 2} guests)</span></p>
+                <p className="text-sm text-soil/60">{inr(per)} for 1 couple</p>
               </div>
-
-              <div className="relative mt-6 flex items-end justify-between gap-4 border-y border-cream/15 py-5">
-                <div>
-                  <p className="text-sm text-sand/70">Estimated price</p>
-                  <p className="font-serif text-5xl leading-none">{inr(res.total)}</p>
-                  <p className="text-xs text-sand/60 mt-2">{inr(res.pp)} per person · {people} guests · {nights} nights</p>
-                </div>
-                <span className={`text-xs rounded-full px-3 py-1 font-semibold ${res.fits ? "bg-forest text-cream" : "bg-gold/90 text-soil"}`}>
-                  {res.fits ? "✓ In your budget" : "A little above budget"}
-                </span>
+              <div className="flex items-center gap-3">
+                <button aria-label="Fewer couples" className="h-10 w-10 rounded-md border border-soil/25 text-xl cursor-pointer hover:bg-soil hover:text-cream transition-colors" onClick={() => setCouples(Math.max(1, couples - 1))}>−</button>
+                <span className="w-10 text-center font-serif text-3xl" aria-live="polite">{couples}</span>
+                <button aria-label="More couples" className="h-10 w-10 rounded-md border border-soil/25 text-xl cursor-pointer hover:bg-soil hover:text-cream transition-colors" onClick={() => setCouples(Math.min(cap, couples + 1))}>+</button>
               </div>
-
-              <div className="relative mt-5">
-                <p className="text-sm text-sand/70 mb-3">Suggested itinerary</p>
-                <div className="space-y-4">
-                  {res.days.map((d, i) => (
-                    <div key={i} className="flex gap-3">
-                      <span className="font-serif italic text-gold text-xl w-14 shrink-0">Day {i + 1}</span>
-                      <ul className="font-mr text-[0.98rem] leading-[1.7] text-cream/90 space-y-0.5">
-                        {d.map((l, k) => <li key={k}>· {l}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                  {nights > 2 && (
-                    <div className="flex gap-3">
-                      <span className="font-serif italic text-gold text-xl w-14 shrink-0">+{nights - 2}</span>
-                      <p className="font-mr text-[0.98rem] text-cream/90">आणखी {nights - 2} संथ दिवस, तुम्ही ठरवा काय करायचं. किंवा काहीच नाही.</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="relative mt-7 flex flex-wrap gap-3">
-                <Btn onClick={() => openBooking({ pkg: res.pkg.id, adults: people, food: food === "Vegetarian" ? "veg" : food === "Seafood" ? "seafood" : "nonveg" })}>Plan My Trip</Btn>
-                <Btn variant="ghost" href={wa}>Talk to KokanGhar</Btn>
-              </div>
-              <p className="relative mt-4 text-[0.72rem] text-sand/50">Estimate only. The final price is confirmed at booking. No hidden charges.</p>
             </div>
           </div>
+        );
+      })() : (
+      <div className="mt-7">
+        <p className="font-semibold">Who is coming?</p>
+        <p className="text-sm text-soil/60 mb-3">Each age group has its own price, so add everyone. Up to 14 guests per start date.</p>
+        <div className="space-y-3">
+          {([["adult", adults, setAdults, 1], ["senior", seniors, setSeniors, 0], ["child", kids, setKids, 0]] as const).map(([k, v, set, min]) => (
+            <div key={k} className="flex items-center justify-between gap-4 rounded-lg border border-soil/15 bg-white p-4">
+              <div>
+                <p className="font-semibold">{AGE[k].label} <span className="font-normal text-soil/55">({AGE[k].range})</span></p>
+                <p className="text-sm text-soil/60">{inr(pricing.packages[res.pkg.id]?.[k] ?? 0)} per person</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <button aria-label={`Fewer ${AGE[k].label.toLowerCase()}`} className="h-10 w-10 rounded-md border border-soil/25 text-xl cursor-pointer hover:bg-soil hover:text-cream transition-colors" onClick={() => set(Math.max(min, v - 1))}>−</button>
+                <span className="w-10 text-center font-serif text-3xl" aria-live="polite">{v}</span>
+                <button aria-label={`More ${AGE[k].label.toLowerCase()}`} className="h-10 w-10 rounded-md border border-soil/25 text-xl cursor-pointer hover:bg-soil hover:text-cream transition-colors" onClick={() => set(Math.min(14 - (people - v), v + 1))}>+</button>
+              </div>
+            </div>
+          ))}
         </div>
+      </div>
+      )}
+    </div>,
+
+    <div key="1">
+      <Heading title="काय अनुभवायचं आहे?" hint="Pick as many as you like. You can change this later." />
+      <div className="grid sm:grid-cols-2 gap-3">
+        {INTERESTS.map((i) => <Option key={i.id} multi on={ints.includes(i.id)} onClick={() => toggle(i.id)} title={i.id} desc={i.d} />)}
+      </div>
+    </div>,
+
+    <div key="2" className="space-y-8">
+      <div>
+        <Heading title="जेवण कसं आवडतं?" />
+        <div className="grid sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Food preference">
+          {FOODS.map((f) => <Option key={f.id} on={food === f.id} onClick={() => setFood(f.id)} title={f.id} desc={f.d} />)}
+        </div>
+      </div>
+      <div>
+        <Heading title="येणार कसे?" />
+        <div className="grid sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Travel mode">
+          {TRAVEL.map((t) => <Option key={t.id} on={travel === t.id} onClick={() => setTravel(t.id)} title={t.l} desc={t.d} />)}
+        </div>
+      </div>
+    </div>,
+
+    <div key="3" className="space-y-8">
+      <div>
+        <Heading title="कधी येणार?" hint="Not sure yet? Leave the date empty." />
+        <div className="grid sm:grid-cols-2 gap-4">
+          <label className="block text-sm font-semibold">Arrival date
+            <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="field mt-1.5 font-normal" />
+          </label>
+          <label className="block text-sm font-semibold">Nights
+            <select value={nights} onChange={(e) => setNights(+e.target.value)} className="field mt-1.5 font-normal">
+              {[2, 3, 4, 5, 6].map((n) => <option key={n} value={n}>{n} nights{n === 2 ? " (the classic 3 days)" : ""}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+      <div>
+        <Heading title="बजेट किती?" />
+        <div className="grid sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Budget">
+          {BUDGETS.map((b) => <Option key={b.id} on={budget === b.id} onClick={() => setBudget(b.id)} title={b.l} desc={b.d} />)}
+        </div>
+      </div>
+    </div>,
+  ];
+
+  return (
+    <section id="planner" className="bg-paper py-14 md:py-20">
+      <div className="mx-auto max-w-[1200px] px-6 lg:px-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* guided form */}
+        <div className="lg:col-span-7 rounded-lg bg-white border border-soil/12 shadow-[0_20px_50px_-32px_rgba(58,34,22,.4)] overflow-hidden">
+          <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-soil/10">
+            <div className="flex items-center justify-between text-sm">
+              <p className="font-semibold">Step {step + 1} of {STEPS.length}</p>
+              <p className="text-soil/55">{STEPS[step]}</p>
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-1.5" role="tablist" aria-label="Planner steps">
+              {STEPS.map((s, i) => (
+                <button key={s} role="tab" aria-selected={i === step} aria-label={`Go to ${s}`} onClick={() => setStep(i)}
+                  className={`h-1.5 rounded-full cursor-pointer transition-colors ${i <= step ? "bg-laterite" : "bg-soil/15 hover:bg-soil/30"}`} />
+              ))}
+            </div>
+          </div>
+          <div className="px-6 sm:px-8 py-7 min-h-[360px]">{steps[step]}</div>
+          <div className="px-6 sm:px-8 py-5 border-t border-soil/10 bg-paper/60 flex items-center justify-between gap-3">
+            <button type="button" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}
+              className="text-sm font-semibold px-3 py-2 rounded-md hover:bg-soil/8 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer">Back</button>
+            {last ? (
+              <Btn onClick={() => openBooking({ pkg: res.pkg.id, adults: eA, seniors: eS, children: eK, food: food === "Vegetarian" ? "veg" : food === "Seafood" ? "seafood" : "nonveg" })}>Book this trip</Btn>
+            ) : (
+              <Btn onClick={() => { if (eA + eS < 1) { setStep(0); return; } setStep(step + 1); }}>Continue</Btn>
+            )}
+          </div>
+        </div>
+
+        {/* live summary */}
+        <aside className="lg:col-span-5 lg:sticky lg:top-24" aria-label="Your trip summary">
+          <div className="rounded-lg bg-soil-deep text-cream p-7 md:p-8">
+            <p className="text-[0.75rem] uppercase tracking-[0.2em] text-gold font-semibold">Your trip so far</p>
+
+            <div className="mt-4">
+              <p className="text-sm text-sand/70">Recommended package</p>
+              <p className="font-serif text-4xl leading-tight">{res.pkg.name} <span className="font-mr text-xl text-sand">{res.pkg.tag}</span></p>
+              <p className="font-mr text-sand/90 mt-1">{res.pkg.mr}</p>
+            </div>
+
+            <div className="mt-6 border-y border-cream/15 py-5 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-sm text-sand/70">Estimated price</p>
+                <p className="font-serif text-5xl leading-none">{inr(res.total)}</p>
+                <p className="text-xs text-sand/60 mt-2">{inr(res.pp)} per person, {people} guests, {nights} nights</p>
+              </div>
+              <span className={`text-xs rounded-md px-2.5 py-1 font-semibold whitespace-nowrap ${res.fits ? "bg-forest text-cream" : "bg-gold text-soil"}`}>
+                {res.fits ? "Within budget" : "Above budget"}
+              </span>
+            </div>
+
+            <div className="mt-5 rounded-md bg-cream/[0.06] p-4 text-sm">
+              <p className="text-sand/70 mb-2">Price for {nights === 2 ? "3 days, 2 nights" : `${nights + 1} days, ${nights} nights`}</p>
+              {res.q.group ? (
+                <>
+                  <p className="flex justify-between gap-3"><span>{res.q.group.name} group package</span><span>{inr(res.q.group.price)}</span></p>
+                  <p className="mt-1 text-sand/70">{res.q.group.childrenFree && eK > 0 ? `Children below 14 are free (${eK}). ` : ""}You save {inr(res.q.saved)} compared with per-person prices.</p>
+                </>
+              ) : (
+                <>
+                  {res.q.lines.map((l) => (
+                    <p key={l.key} className="flex justify-between gap-3"><span>{l.n} {l.label.toLowerCase()} × {inr(l.rate)}</span><span>{inr(l.amount)}</span></p>
+                  ))}
+                  {(() => { const g = nextGroup(res.pkg.id, eA + eS, pricing); return g ? <p className="mt-2 text-sand/70">A group package is available: {g.name}, {inr(g.price)} for up to {g.size} guests{g.childrenFree ? ", children below 14 free" : ""}.</p> : null; })()}
+                </>
+              )}
+            </div>
+
+            <div className="mt-5">
+              <p className="text-sm text-sand/70 mb-3">Suggested itinerary</p>
+              <ol className="space-y-4">
+                {res.days.map((d, i) => (
+                  <li key={i} className="flex gap-4">
+                    <span className="shrink-0 grid h-8 w-8 place-items-center rounded-full border border-gold/60 text-gold text-sm font-semibold">{i + 1}</span>
+                    <ul className="font-mr text-[0.96rem] leading-[1.65] text-cream/90 space-y-1">
+                      {d.map((l, k) => <li key={k}>{l}</li>)}
+                    </ul>
+                  </li>
+                ))}
+                {nights > 2 && (
+                  <li className="flex gap-4">
+                    <span className="shrink-0 grid h-8 w-8 place-items-center rounded-full border border-gold/60 text-gold text-xs font-semibold">+{nights - 2}</span>
+                    <p className="font-mr text-[0.96rem] text-cream/90">आणखी {nights - 2} संथ दिवस. काय करायचं ते तुम्ही ठरवा, किंवा काहीच नाही.</p>
+                  </li>
+                )}
+              </ol>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Btn onClick={() => openBooking({ pkg: res.pkg.id, adults: eA, seniors: eS, children: eK, food: food === "Vegetarian" ? "veg" : food === "Seafood" ? "seafood" : "nonveg" })}>Book this trip</Btn>
+              <Btn variant="ghost" href={wa}>Ask on WhatsApp</Btn>
+            </div>
+            <p className="mt-4 text-[0.72rem] text-sand/55">Estimate only. The final price is confirmed at booking. No hidden charges.</p>
+          </div>
+        </aside>
       </div>
     </section>
   );

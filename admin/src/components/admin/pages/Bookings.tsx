@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useAdmin } from "@/lib/store";
 import { PACKAGES } from "@/data/data";
 import { downloadCSV, fmtDate, todayISO } from "@/lib/utils";
+import { quote } from "@/lib/pricing";
 import { balanceOf, guestsOf, inr, type Booking, type BookingStatus, type PaymentStatus } from "@/types";
 import { Badge, Button, Card, Empty, Field, Modal, PageTitle, statusTone, Table, Tabs } from "@/components/admin/kit";
 
@@ -11,11 +12,11 @@ const PAY: PaymentStatus[] = ["Pending", "Deposit paid", "Paid in full", "Refund
 const STAT: BookingStatus[] = ["Confirmed", "Completed", "Cancelled"];
 type Filter = "all" | "upcoming" | "past" | "Cancelled";
 
-const blank = () => ({ name: "", phone: "", email: "", date: "", pkg: "family", adults: 2, children: 0, notes: "" });
+const blank = () => ({ name: "", phone: "", email: "", date: "", pkg: "family", adults: 2, seniors: 0, children: 0, notes: "" });
 
 export default function Bookings() {
   const { data, save, toast } = useAdmin();
-  const { bookings, prices, settings } = data;
+  const { bookings, settings, pricing } = data;
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [sel, setSel] = useState<Booking | null>(null);
@@ -43,17 +44,16 @@ export default function Bookings() {
 
   const addManual = async () => {
     const pkg = PACKAGES.find((p) => p.id === nb.pkg)!;
-    const guests = nb.adults + nb.children;
+    const guests = nb.adults + nb.seniors + nb.children;
     if (!nb.name.trim() || nb.phone.trim().length < 7 || !nb.date) return toast("Name, phone and date are required", "err");
     if (guests < 1) return toast("Add at least one guest", "err");
     if (data.blocked.includes(nb.date)) return toast("That date is blocked", "err");
     const left = settings.maxGuestsPerDay - dayCount(nb.date);
     if (guests > left) return toast(`Only ${left} spots left on that date`, "err");
-    const price = prices[pkg.id] ?? pkg.price;
-    const total = price * nb.adults + Math.round(price * 0.5) * nb.children;
+    const total = quote(pkg.id, { adults: nb.adults, seniors: nb.seniors, children: nb.children }, pricing).total;
     const b: Booking = {
       id: "KG-" + Date.now().toString(36).toUpperCase(), createdAt: new Date().toISOString(),
-      pkg: pkg.id, pkgName: pkg.name, date: nb.date, adults: nb.adults, children: nb.children,
+      pkg: pkg.id, pkgName: pkg.name, date: nb.date, adults: nb.adults, seniors: nb.seniors, children: nb.children,
       name: nb.name.trim(), phone: nb.phone.trim(), email: nb.email.trim(), food: "-", allergies: "", pickup: "self",
       pickupDetail: "Added by admin", content: "none", extras: [], total, paid: 0, payMethod: "Offline",
       paymentStatus: "Pending", status: "Confirmed", notes: nb.notes,
@@ -67,8 +67,8 @@ export default function Bookings() {
 
   const exportCSV = () =>
     downloadCSV(`bookings-${today}.csv`, [
-      ["ID", "Name", "Phone", "Email", "Start date", "Package", "Adults", "Children", "Total", "Paid", "Payment", "Status", "Notes"],
-      ...rows.map((b) => [b.id, b.name, b.phone, b.email, b.date, b.pkgName, b.adults, b.children, b.total, b.paid, b.paymentStatus, b.status, b.notes ?? ""]),
+      ["ID", "Name", "Phone", "Email", "Start date", "Package", "Adults", "Seniors", "Children", "Total", "Paid", "Payment", "Status", "Notes"],
+      ...rows.map((b) => [b.id, b.name, b.phone, b.email, b.date, b.pkgName, b.adults, b.seniors ?? 0, b.children, b.total, b.paid, b.paymentStatus, b.status, b.notes ?? ""]),
     ]);
 
   return (
@@ -112,7 +112,7 @@ export default function Bookings() {
               <p><span className="text-muted">Email:</span> {sel.email || "-"}</p>
               <p><span className="text-muted">Start date:</span> {fmtDate(sel.date)}</p>
               <p><span className="text-muted">Package:</span> {sel.pkgName}</p>
-              <p><span className="text-muted">Guests:</span> {sel.adults} adults, {sel.children} children</p>
+              <p><span className="text-muted">Guests:</span> {sel.adults} adults{sel.seniors ? `, ${sel.seniors} seniors` : ""}, {sel.children} children</p>
               <p><span className="text-muted">Food:</span> {sel.food}{sel.allergies ? ` (${sel.allergies})` : ""}</p>
               <p><span className="text-muted">Pickup:</span> {sel.pickupDetail || sel.pickup}</p>
               <p><span className="text-muted">Host:</span> {sel.host ?? "-"}</p>
@@ -157,14 +157,16 @@ export default function Bookings() {
             /></Field>
           <Field label="Package">
             <select className="field" value={nb.pkg} onChange={(e) => setNb({ ...nb, pkg: e.target.value })}>
-              {PACKAGES.map((p) => <option key={p.id} value={p.id}>{p.name} · {inr(prices[p.id] ?? p.price)}</option>)}
+              {PACKAGES.map((p) => <option key={p.id} value={p.id}>{p.name} · from {inr(pricing.packages[p.id]?.adult ?? p.price)}</option>)}
             </select>
           </Field>
-          <Field label="Adults"><input className="field" type="number" min={1} value={nb.adults} onChange={(e) => setNb({ ...nb, adults: Math.max(0, +e.target.value) })} /></Field>
-          <Field label="Children (under 12, 50%)"><input className="field" type="number" min={0} value={nb.children} onChange={(e) => setNb({ ...nb, children: Math.max(0, +e.target.value) })} /></Field>
+          <Field label="Adults (14 to 60)"><input className="field" type="number" min={1} value={nb.adults} onChange={(e) => setNb({ ...nb, adults: Math.max(0, +e.target.value) })} /></Field>
+          <Field label="Seniors (above 60)"><input className="field" type="number" min={0} value={nb.seniors} onChange={(e) => setNb({ ...nb, seniors: Math.max(0, +e.target.value) })} /></Field>
+          <Field label="Children (below 14)"><input className="field" type="number" min={0} value={nb.children} onChange={(e) => setNb({ ...nb, children: Math.max(0, +e.target.value) })} /></Field>
           <Field label="Notes" className="sm:col-span-2"><textarea className="field" value={nb.notes} onChange={(e) => setNb({ ...nb, notes: e.target.value })} /></Field>
         </div>
-        {nb.date && <p className="text-sm text-muted mt-3">{settings.maxGuestsPerDay - dayCount(nb.date)} spots left on {fmtDate(nb.date)}.</p>}
+        <p className="text-sm mt-3">Price: <b>{inr(quote(nb.pkg, { adults: nb.adults, seniors: nb.seniors, children: nb.children }, pricing).total)}</b>{quote(nb.pkg, { adults: nb.adults, seniors: nb.seniors, children: nb.children }, pricing).group ? " (group package applied)" : ""}</p>
+        {nb.date && <p className="text-sm text-muted mt-1">{settings.maxGuestsPerDay - dayCount(nb.date)} spots left on {fmtDate(nb.date)}.</p>}
         <div className="flex justify-end gap-2 mt-5"><Button variant="secondary" onClick={() => setAdding(false)}>Cancel</Button><Button onClick={addManual}>Add booking</Button></div>
       </Modal>
     </>
